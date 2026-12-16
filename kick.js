@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const directory = join(process.env.LOCALAPPDATA || '.', 'Kumanda')
+const directory = join(process.env.LOCALAPPDATA || '.', 'MobileStreamdeck')
 const file = join(directory, 'kick.dat')
 
 // Windows DPAPI binds these credentials to the current Windows account.

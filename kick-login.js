@@ -13,7 +13,7 @@ const server = createServer(async (req, res) => {
   res.setHeader('Referrer-Policy', 'no-referrer')
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'unsafe-inline'; form-action 'self' https://id.kick.com https://kick.com")
-  const page = text => res.end('<!doctype html><html lang="' + lang + '"><title>Kumanda · Kick</title><body style="color:white;background:#101113;max-width:520px;margin:10vh auto;font:18px/1.6 system-ui"><h1>Kumanda · Kick</h1>' + text + '</body></html>')
+  const page = text => res.end('<!doctype html><html lang="' + lang + '"><title>Mobile Streamdeck · Kick</title><body style="color:white;background:#101113;max-width:520px;margin:10vh auto;font:18px/1.6 system-ui"><h1>Mobile Streamdeck · Kick</h1>' + text + '</body></html>')
   if (req.headers.host !== 'localhost:8789' || !req.url.startsWith('/')) return res.writeHead(403).end()
   try {
     const url = new URL(req.url, origin)
@@ -46,7 +46,7 @@ const server = createServer(async (req, res) => {
     const account = await exchange(current, { grant_type: 'authorization_code', code, code_verifier, redirect_uri })
     const profile = await channel(account.token)
     await saveAccount({ ...account, ...profile })
-    page(say('Kick bağlandı. Pencereyi kapatıp Kumanda’yı yeniden başlatabilirsin.', 'Kick is connected. Close this window and restart Kumanda.'))
+    page(say('Kick bağlandı. Pencereyi kapatıp Mobile Streamdeck’i yeniden başlatabilirsin.', 'Kick is connected. Close this window and restart Mobile Streamdeck.'))
     server.close()
   } catch { page(say('Bağlantı kurulamadı. Yönlendirme adresini ve uygulama bilgilerini kontrol edip yeniden dene.', 'Could not connect. Check the redirect URL and app details, then try again.')) }
 })

@@ -49,8 +49,9 @@ button svg, small svg, .notice svg {
 header, .brand, #device, .indicator, nav, .sheetTop, small, .notice, .section, .topline { display: flex; align-items: center }
 header, .sheetTop, .section, .topline { justify-content: space-between }
 header { min-height: 46px; margin-bottom: 22px }
-.brand { font-size: 23px; font-weight: 720; letter-spacing: -.9px; gap: 10px }
+.brand { font-size: 17px; line-height: 1.15; font-weight: 720; letter-spacing: -.4px; gap: 10px }
 .brand img { border-radius: 10px }
+#langSwitch { margin: 22px auto 0; padding: 0 22px }
 #device { gap: 12px }
 .indicator { font-size: 13px; color: var(--lime); gap: 7px; font-weight: 550 }
 .indicator::before, .led { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor }

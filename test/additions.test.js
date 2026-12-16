@@ -37,7 +37,7 @@ test('Spotify refresh, search, queue, device selection, library and validation',
 })
 
 test('remembered pairing survives a restart, revokes on logout, stores no plain cookie',async t=>{
-  const folder = await mkdtemp(join(tmpdir(),'kumanda-'))
+  const folder = await mkdtemp(join(tmpdir(),'mobile-streamdeck-'))
   const rememberFile = join(folder,'paired.json')
   const network = {address:'127.0.0.1',cidr:'127.0.0.1/32'}
   let pin,app,url

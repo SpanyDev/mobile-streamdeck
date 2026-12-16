@@ -1,6 +1,6 @@
 {
-  "name": "Kumanda",
-  "short_name": "Kumanda",
+  "name": "Mobile Streamdeck",
+  "short_name": "Streamdeck",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#101113",

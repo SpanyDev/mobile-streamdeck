@@ -2,7 +2,7 @@
 
 <img src="assets/icon.svg" width="88" alt="">
 
-# Kumanda
+# Mobile Streamdeck
 
 **Turn your iPhone into a stream deck for OBS Studio and Windows.**
 
@@ -14,7 +14,7 @@ No App Store, no cloud, no subscription. It runs on your own Wi-Fi.
 
 **English** · [Türkçe](README.tr.md)
 
-<img src="docs/screens-en.png" alt="Stream, Deck, Scene and Mixer tabs of Kumanda on a phone">
+<img src="docs/screens-en.png" alt="Stream, Deck, Scene and Mixer tabs of Mobile Streamdeck on a phone">
 
 </div>
 
@@ -39,13 +39,13 @@ The whole interface is available in **English and Turkish**.
 You need Windows, [Node.js 22 or newer](https://nodejs.org), OBS Studio 28 or newer, and an iPhone on the same Wi-Fi.
 
 ```powershell
-git clone https://github.com/SpanyDev/kumanda.git
-cd kumanda
+git clone https://github.com/SpanyDev/mobile-streamdeck.git
+cd mobile-streamdeck
 .\Start.cmd
 ```
 
 1. In OBS open **Tools → WebSocket Server Settings**. Enable the server and authentication.
-2. Scan the QR code in the Kumanda window with your iPhone.
+2. Scan the QR code in the Mobile Streamdeck window with your iPhone.
 3. Enter the six-digit code shown on the computer.
 4. In Safari choose **Share → Add to Home Screen** to use it like an app.
 
@@ -79,4 +79,4 @@ Issues and pull requests are welcome in English or Turkish.
 
 [MIT](LICENSE). Icons by [Lucide](https://lucide.dev), audio through [NAudio](https://github.com/naudio/NAudio).
 
-Kumanda is an independent project. It is not affiliated with Elgato, OBS, Spotify, Discord or Kick.
+Mobile Streamdeck is an independent project. It is not affiliated with Elgato, OBS, Spotify, Discord or Kick. Stream Deck is a trademark of Corsair (Elgato).

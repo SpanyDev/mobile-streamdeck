@@ -18,7 +18,7 @@ async function api(path, data = {}) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data), signal: controller.signal
     })
-    if (!response.ok) throw new Error('Kumanda', { cause: response.status })
+    if (!response.ok) throw new Error('Mobile Streamdeck', { cause: response.status })
     return await response.json()
   } finally { clearTimeout(timeout) }
 }
@@ -309,7 +309,7 @@ function render() {
       (state.streaming ? 'on' : '') + '">' + (state.streaming ? '● ' + escapeText(state.time) : tr('Yayın kapalı')) +
       '</strong>' + (state.recording ? '<strong class="on">' + (state.paused ? 'Ⅱ ' : 'REC ') + escapeText(state.recordTime) + '</strong>' : '')
   }
-  const html = !online ? `<div class="notice">${icon('wifi-off')}<h2>${tr('Bilgisayara ulaşılamıyor')}</h2><p>${tr('Wi-Fi bağlantısını ve Kumanda penceresini kontrol et. Yeniden deneniyor…')}</p></div>`
+  const html = !online ? `<div class="notice">${icon('wifi-off')}<h2>${tr('Bilgisayara ulaşılamıyor')}</h2><p>${tr('Wi-Fi bağlantısını ve Mobile Streamdeck penceresini kontrol et. Yeniden deneniyor…')}</p></div>`
     : tab === 'panel' ? '' : tab === 'computer' ? pcControls() : tab === 'kick' ? kickControls()
     : !state.connected ? `<div class="notice">${icon('unplug')}<h2>${tr('OBS bağlantısı bekleniyor')}</h2>
       <p>${reasons[state.reason] || reasons.offline}</p>

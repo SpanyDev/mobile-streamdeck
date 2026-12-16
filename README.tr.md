@@ -2,7 +2,7 @@
 
 <img src="assets/icon.svg" width="88" alt="">
 
-# Kumanda
+# Mobile Streamdeck
 
 **iPhone’unu OBS Studio ve Windows için bir stream deck’e dönüştür.**
 
@@ -14,7 +14,7 @@ App Store yok, bulut yok, abonelik yok. Kendi Wi-Fi ağında çalışır.
 
 [English](README.md) · **Türkçe**
 
-<img src="docs/screens-tr.png" alt="Kumanda’nın telefondaki Yayın, Panel, Sahne ve Mikser sekmeleri">
+<img src="docs/screens-tr.png" alt="Mobile Streamdeck’in telefondaki Yayın, Panel, Sahne ve Mikser sekmeleri">
 
 </div>
 
@@ -39,13 +39,13 @@ Arayüzün tamamı **Türkçe ve İngilizce** kullanılabilir.
 Windows, [Node.js 22 veya üzeri](https://nodejs.org), OBS Studio 28 veya üzeri ve aynı Wi-Fi ağında bir iPhone gerekir.
 
 ```powershell
-git clone https://github.com/SpanyDev/kumanda.git
-cd kumanda
+git clone https://github.com/SpanyDev/mobile-streamdeck.git
+cd mobile-streamdeck
 .\Baslat.cmd
 ```
 
 1. OBS’de **Araçlar → WebSocket Sunucusu Ayarları** bölümünü aç. Sunucuyu ve kimlik doğrulamayı etkinleştir.
-2. Kumanda penceresindeki QR kodunu iPhone’unla tara.
+2. Mobile Streamdeck penceresindeki QR kodunu iPhone’unla tara.
 3. Bilgisayarda görünen altı haneli kodu gir.
 4. Uygulama gibi kullanmak için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğine dokun.
 
@@ -79,4 +79,4 @@ Türkçe veya İngilizce issue ve pull request açabilirsin.
 
 [MIT](LICENSE). Simgeler [Lucide](https://lucide.dev), ses desteği [NAudio](https://github.com/naudio/NAudio).
 
-Kumanda bağımsız bir projedir. Elgato, OBS, Spotify, Discord veya Kick ile bağlantısı yoktur.
+Mobile Streamdeck bağımsız bir projedir. Elgato, OBS, Spotify, Discord veya Kick ile bağlantısı yoktur. Stream Deck, Corsair’in (Elgato) ticari markasıdır.

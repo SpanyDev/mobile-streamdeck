@@ -2,7 +2,7 @@
 const en = {
   "Ayarlar": "Settings",
   "Bilgisayarını eşleştir": "Pair your computer",
-  "Bilgisayarındaki Kumanda penceresinde görünen 6 haneli kodu gir.": "Enter the 6-digit code shown in the Kumanda window on your computer.",
+  "Bilgisayarındaki Mobile Streamdeck penceresinde görünen 6 haneli kodu gir.": "Enter the 6-digit code shown in the Mobile Streamdeck window on your computer.",
   "Eşleştirme kodu": "Pairing code",
   "Bu cihazı 30 gün hatırla": "Remember this device for 30 days",
   "Bağlan": "Connect",
@@ -158,7 +158,7 @@ const en = {
   "Bağlı": "Connected",
   "Koptu": "Disconnected",
   "Bilgisayara ulaşılamıyor": "Can’t reach the computer",
-  "Wi-Fi bağlantısını ve Kumanda penceresini kontrol et. Yeniden deneniyor…": "Check your Wi-Fi and the Kumanda window. Retrying…",
+  "Wi-Fi bağlantısını ve Mobile Streamdeck penceresini kontrol et. Yeniden deneniyor…": "Check your Wi-Fi and the Mobile Streamdeck window. Retrying…",
   "OBS bağlantısı bekleniyor": "Waiting for OBS",
   "GB boş": "GB free",
   "kare kaybı": "dropped frames",

@@ -1,15 +1,15 @@
-# Kumanda user guide
+# Mobile Streamdeck user guide
 
 [Türkçe](REHBER.md) · [Project page](../README.md)
 
 ## First connection
 
 1. Connect the computer and the iPhone to the same Wi-Fi network, one you trust.
-2. On Windows, double-click **Start.cmd**. Kumanda runs while that window stays open. The first run downloads dependencies with npm.
-3. Scan the QR code in the Kumanda window with the iPhone camera, or type the address into Safari.
+2. On Windows, double-click **Start.cmd**. Mobile Streamdeck runs while that window stays open. The first run downloads dependencies with npm.
+3. Scan the QR code in the Mobile Streamdeck window with the iPhone camera, or type the address into Safari.
 4. In Safari choose **Share → Add to Home Screen**, and turn on **Open as Web App** if it is offered. Open the icon and enter the six-digit code shown on the computer.
 
-The interface follows your phone's language. Change it under **Settings → Dil / Language**. The computer window follows the Windows language. Set the `KUMANDA_LANG` environment variable to `en` or `tr` to override it.
+The interface follows your phone's language. Change it under **Settings → Dil / Language**. The computer window follows the Windows language. Set the `STREAMDECK_LANG` environment variable to `en` or `tr` to override it.
 
 ## OBS Studio
 
@@ -40,7 +40,7 @@ Set your platform and recording folder in OBS. Make a short local test recording
 
 ## Discord
 
-Kumanda sends F13 for the microphone and F14 for deafen. In Discord open **Settings → Keybinds**, add **Toggle Mute** and **Toggle Deafen**, and press the matching button on the phone while Discord is recording the keybind.
+Mobile Streamdeck sends F13 for the microphone and F14 for deafen. In Discord open **Settings → Keybinds**, add **Toggle Mute** and **Toggle Deafen**, and press the matching button on the phone while Discord is recording the keybind.
 
 ## Spotify and other players
 
@@ -49,7 +49,7 @@ Start a track on the computer and open the **Computer** tab. Choose the player a
 Search, playlists, queue and saving songs need a Spotify connection.
 
 1. Create a Web API app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard). Set the Redirect URI to exactly `http://127.0.0.1:8790/callback`.
-2. Run **Connect-Spotify.cmd** and open <http://127.0.0.1:8790> on the same computer. Enter the Client ID and authorize. No Client Secret is needed. Tokens are protected with Windows DPAPI in `%LOCALAPPDATA%\Kumanda\spotify.dat`.
+2. Run **Connect-Spotify.cmd** and open <http://127.0.0.1:8790> on the same computer. Enter the Client ID and authorize. No Client Secret is needed. Tokens are protected with Windows DPAPI in `%LOCALAPPDATA%\MobileStreamdeck\spotify.dat`.
 3. Select the computer as the playback device in Spotify. Spotify Premium may be required.
 
 ## Kick
@@ -58,8 +58,8 @@ To read chat, open **Kick → Enter channel name**. Sending messages, changing t
 
 1. Create an app in the [Kick developer settings](https://kick.com/settings/developer). Set the redirect URL to exactly `http://localhost:8789/callback`. You do not need a webhook or an open router port.
 2. Run **Connect-Kick.cmd** and open <http://localhost:8789> on the same computer within 10 minutes.
-3. Enter the Client ID and Client Secret, then approve access. The scopes are `channel:read`, `channel:write`, `chat:write`, `moderation:ban` and `moderation:chat_message:manage`. Credentials are protected with Windows DPAPI in `%LOCALAPPDATA%\Kumanda\kick.dat` and are never sent to the phone.
-4. Restart Kumanda.
+3. Enter the Client ID and Client Secret, then approve access. The scopes are `channel:read`, `channel:write`, `chat:write`, `moderation:ban` and `moderation:chat_message:manage`. Credentials are protected with Windows DPAPI in `%LOCALAPPDATA%\MobileStreamdeck\kick.dat` and are never sent to the phone.
+4. Restart Mobile Streamdeck.
 
 Moderation supports timeouts of 1, 5, 10 and 60 minutes, permanent bans and unbans. Deleting one message needs its Kick message ID (UUID).
 
@@ -75,5 +75,5 @@ Moderation supports timeouts of 1, 5, 10 and 60 minutes, permanent bans and unba
 ## Troubleshooting
 
 - **The page does not open:** check the address in the window, guest network isolation, and that Windows Firewall allows Node.js on private networks. Update the Home Screen shortcut if the computer's IP address changed.
-- **OBS does not connect:** run OBS and Kumanda under the same Windows account, and check the WebSocket server and its password. Restart OBS if needed.
+- **OBS does not connect:** run OBS and Mobile Streamdeck under the same Windows account, and check the WebSocket server and its password. Restart OBS if needed.
 - **Audio controls are missing:** the NAudio download may have failed. Run **Start.cmd** again with internet access.

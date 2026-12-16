@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 chcp 65001 >nul
-title Kumanda
+title Mobile Streamdeck
 if not exist "node_modules\obs-websocket-js" (
   call npm.cmd ci --omit=dev
   if errorlevel 1 goto failed

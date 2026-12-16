@@ -10,10 +10,10 @@ window.workbenchUI = (() => {
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
   let mode = 'keys', profile = 0, editing = false, moving = null, effects = [], rows = [], sources = []
   let timer, serial = 0, job, pages, dragIndex, touchTarget
-  const storage = 'kumanda.panels.v1'
+  const storage = 'streamdeck.panels.v1'
   const card = (name, glyph, color, ...steps) => ({ name, glyph, color, steps })
   const step = (action, value) => ({ action, value })
-  try { pages = JSON.parse(localStorage.getItem(storage)) } catch {}
+  try { pages = JSON.parse(localStorage.getItem(storage) || localStorage.getItem('kumanda.panels.v1')) } catch {}
   if (!Array.isArray(pages) || !pages.length) pages = [tr('Yayın'),tr('Oyun'),tr('Günlük')].map(name => ({
     name, cols: 3, keys: [
       card(tr('Mikrofonları sustur'), 'mic', 3, step('micMute')),

@@ -12,7 +12,7 @@ const server = createServer(async (req,res) => {
   res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://accounts.spotify.com")
   res.setHeader('Content-Type','text/html; charset=utf-8')
   if ('http://'+req.headers.host !== origin) return res.writeHead(403).end()
-  const page = body => res.end('<!doctype html><html lang="'+lang+'"><title>Kumanda · Spotify</title><h1>'+say('Spotify bağlantısı','Connect Spotify')+'</h1>'+body+'</html>')
+  const page = body => res.end('<!doctype html><html lang="'+lang+'"><title>Mobile Streamdeck · Spotify</title><h1>'+say('Spotify bağlantısı','Connect Spotify')+'</h1>'+body+'</html>')
   try {
     if (req.url === '/' && req.method === 'GET') return page('<p>'+say('Spotify uygulama ayarlarındaki Redirect URI alanına '+redirect_uri+' yaz.','Set '+redirect_uri+' as the Redirect URI in your Spotify app settings.')+'</p><form method="post"><label>Client ID <input name="id" required></label><button>'+say('Spotify ile bağlan','Connect with Spotify')+'</button></form>')
     if (req.url === '/' && req.method === 'POST' && req.headers.origin === origin && Number(req.headers['content-length']) < 1024) {

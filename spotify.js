@@ -1,7 +1,7 @@
 import { join } from 'node:path'
 import { loadAccount, saveAccount } from './kick.js'
 
-const file = join(process.env.LOCALAPPDATA || '.', 'Kumanda', 'spotify.dat')
+const file = join(process.env.LOCALAPPDATA || '.', 'MobileStreamdeck', 'spotify.dat')
 export const storeSpotify = account => saveAccount(account,file)
 export async function spotifyToken(account, params, request = fetch) {
   const response = await request('https://accounts.spotify.com/api/token',{

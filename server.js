@@ -85,7 +85,7 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
       return res.end(content)
     }
     if (req.method !== 'POST' || req.headers.origin !== 'http://' + host) return reply(403)
-    const signedIn = () => session && Date.now() < expiresAt && req.headers.cookie?.split(/;\s*/).some(pair => pair.startsWith('kumanda=') && digest(pair.slice(8)) === session)
+    const signedIn = () => session && Date.now() < expiresAt && req.headers.cookie?.split(/;\s*/).some(pair => pair.startsWith('streamdeck=') && digest(pair.slice(11)) === session)
     if (req.url === '/effect-upload') {
       if (!signedIn()) return reply(401)
       if (req.headers['content-type'] !== 'application/octet-stream' || !(Number(req.headers['content-length']) <= 8388608)) return reply(413)
@@ -124,7 +124,7 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
       } else if (rememberFile) rmSync(rememberFile,{force:true})
       session = digest(token)
       expiresAt = until
-      res.setHeader('Set-Cookie', 'kumanda=' + token + '; HttpOnly; SameSite=Strict; Path=/; Max-Age=' + age)
+      res.setHeader('Set-Cookie', 'streamdeck=' + token + '; HttpOnly; SameSite=Strict; Path=/; Max-Age=' + age)
       rotate()
       return reply(200)
     }
@@ -132,7 +132,7 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
     if (req.url === '/logout') {
       if (rememberFile) rmSync(rememberFile,{force:true})
       session = undefined
-      res.setHeader('Set-Cookie', 'kumanda=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0')
+      res.setHeader('Set-Cookie', 'streamdeck=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0')
       return reply(200)
     }
     if (req.url === '/state') return reply(200, await obs.status(body))
@@ -183,17 +183,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const port = 8787
   const url = 'http://' + network.address + ':' + port
   const qr = await QRCode.toString(url, { type: 'terminal', small: true })
-  const server = makeServer({ network, rememberFile: join(process.env.LOCALAPPDATA,'Kumanda','paired.json'), displayPin(pin) {
+  const server = makeServer({ network, rememberFile: join(process.env.LOCALAPPDATA,'MobileStreamdeck','paired.json'), displayPin(pin) {
     console.clear()
-    console.log('KUMANDA   /   ' + network.name + '\n\n' + qr)
+    console.log('MOBILE STREAMDECK   /   ' + network.name + '\n\n' + qr)
     console.log(say('iPhone ile QR kodunu tara veya Safari’de aç  ', 'Scan the QR code with your iPhone or open in Safari  ') + url)
     console.log(say('\nTek kullanımlık eşleştirme kodu   ', '\nOne-time pairing code   ') + pin + say('   (10 dakika)', '   (10 minutes)'))
     console.log(say('\nYeni eşleştirme önceki bağlantıyı kapatır.', '\nPairing again disconnects the previous device.'))
     console.log(say('Sadece güvendiğin ağda kullan. Bu pencereyi yayında gösterme.', 'Use only on a network you trust. Do not show this window on stream.'))
-    console.log(say('Kumandayı kapatmak için Ctrl+C tuşlarına bas.', 'Press Ctrl+C to stop Kumanda.'))
+    console.log(say('Mobile Streamdeck’i kapatmak için Ctrl+C tuşlarına bas.', 'Press Ctrl+C to stop Mobile Streamdeck.'))
   } })
   server.on('error', error => {
-    console.error(error.code === 'EADDRINUSE' ? say('8787 numaralı port kullanımda. Kumanda zaten açık olabilir.', 'Port 8787 is in use. Kumanda may already be running.') : error.message)
+    console.error(error.code === 'EADDRINUSE' ? say('8787 numaralı port kullanımda. Mobile Streamdeck zaten açık olabilir.', 'Port 8787 is in use. Mobile Streamdeck may already be running.') : error.message)
     process.exitCode = 1
   })
   server.listen(port, network.address)
