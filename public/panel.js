@@ -7,6 +7,9 @@ window.workbenchUI = (() => {
   const glyphs = ['zap','mic','radio','headphones','video','gamepad-2','music','monitor','heart','timer','camera','layers-3','pause','play','save','volume-2','volume-x','sparkles']
   const colors = [tr('Limon'),tr('Mavi'),tr('Mor'),tr('Mercan'),tr('Turkuaz'),tr('Grafit')]
   const button = (id, label, glyph, css = '', disabled = false) => actionButton(id, label, glyph, css, disabled)
+  const picks = (name, label, labels, active, content) => '<div class="picks ' + name + 's" role="radiogroup" aria-label="' + label + '">' + labels.map((text, i) =>
+    `<label class="${name}${i}"><input type="radio" name="${name}" value="${i}" aria-label="${text}" ${i === active ? 'checked' : ''}>${content(i)}</label>`).join('') + '</div>'
+  const picked = name => Number($('details').querySelector(`[name=${name}]:checked`).value)
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
   let mode = 'keys', profile = 0, editing = false, moving = null, effects = [], rows = [], sources = []
   let timer, serial = 0, job, pages, dragIndex, touchTarget
@@ -96,8 +99,8 @@ window.workbenchUI = (() => {
       return i
     })
     dialog(tr('Tuş ayarları'), '<label>' + tr('Tuş adı') + '<input id="padName" maxlength="32" placeholder="' + tr('Örn. Mola') + '"></label>' +
-      '<div class="row"><select id="tone" aria-label="' + tr('Renk') + '">' + options(colors,colors[k.color]) + '</select>' +
-      '<select id="glyph" aria-label="' + tr('Simge') + '">' + options([tr('Şimşek'),tr('Mikrofon'),tr('Yayın'),tr('Kulaklık'),'Video',tr('Oyun'),tr('Müzik'),tr('Ekran'),tr('Kalp'),tr('Saat'),tr('Kamera'),tr('Sahne'),tr('Duraklat'),tr('Oynat'),tr('Kaydet'),tr('Ses'),tr('Sessiz'),tr('Efekt')],'') + '</select></div>' +
+      picks('tone', tr('Renk'), colors, k.color, () => '<b></b>') +
+      picks('glyph', tr('Simge'), [tr('Şimşek'),tr('Mikrofon'),tr('Yayın'),tr('Kulaklık'),'Video',tr('Oyun'),tr('Müzik'),tr('Ekran'),tr('Kalp'),tr('Saat'),tr('Kamera'),tr('Sahne'),tr('Duraklat'),tr('Oynat'),tr('Kaydet'),tr('Ses'),tr('Sessiz'),tr('Efekt')], glyphs.indexOf(k.glyph), i => icon(glyphs[i])) +
       '<label>' + tr('Özel görsel veya GIF (en çok 250 KB)') + '<input id="customArt" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>' +
       (art ? button('clearArt',tr('Simgeye dön')) : '') +
       '<div id="steps"></div><label>' + tr('Yeni işlem') + '<select id="command">' + options(items.map(x => x.title),'') + '</select></label>' +
@@ -118,7 +121,6 @@ window.workbenchUI = (() => {
       reader.onloadend = () => { submit.disabled = false }
       reader.readAsDataURL(file)
     }
-    $('glyph').selectedIndex = glyphs.indexOf(k.glyph)
     function steps() {
       $('steps').innerHTML = chosen.map((n,i) => button('del-' + i, (i+1) + '. ' + items[n].title, 'x')).join('')
       $('command').disabled = chosen.length >= 12
@@ -132,7 +134,7 @@ window.workbenchUI = (() => {
       if (a.startsWith('del-')) chosen.splice(Number(a.slice(4)),1)
       if (a === 'save') {
         if (!chosen.length) chosen.push(Number($('command').value))
-        cards[index] = card($('padName').value.trim() || items[chosen[0]].title, glyphs[$('glyph').value], Number($('tone').value), ...chosen.map(i => items[i].cmd))
+        cards[index] = card($('padName').value.trim() || items[chosen[0]].title, glyphs[picked('glyph')], picked('tone'), ...chosen.map(i => items[i].cmd))
         cards[index].art = art
       } else if (a === 'remove') cards.splice(index,1)
       else if (a === 'left' || a === 'right') reorder(index, index + (a === 'left' ? -1 : 1))
@@ -198,7 +200,7 @@ window.workbenchUI = (() => {
       outputs.map((d,i) => '<option value="' + i + '"' + (d.id === output ? ' selected' : '') + '>' + escapeText(d.name) + '</option>').join('') +
       '</select></label><label>' + tr('MP3 veya WAV yükle · 8 MB') + '<input type="file" accept=".mp3,.wav" id="uploadEffect"></label>' +
       button('stop',tr('Efekti durdur'),'x','wide danger') + effects.map((name,i) =>
-      '<article class="channel">' + button('sound-' + i,tr(name),'play','wide') +
+      '<article class="channel sound">' + button('sound-' + i,tr(name),'play','wide') +
       '<div class="fader"><input aria-label="' + tr('Efekt sesi') + '" type="range" data-effect="' + i + '" value="' + percent(name) + '"><output>' + percentText(percent(name)) + '</output></div></article>'
     ).join('') + '<p>' + tr('Yayın için OBS’nin yakaladığı ses çıkışını seç.') + '</p>'
   }
@@ -277,7 +279,7 @@ window.workbenchUI = (() => {
     if (id === serial) timer = setTimeout(poll,mode === 'audio' ? 3000 : 5000)
   }
   function draw() {
-    root.innerHTML = '<div class="row">' + [tr('Tuşlar'),tr('PC mikseri'),tr('Efektler')].map((t,i) => {
+    root.innerHTML = '<div class="row segment">' + [tr('Tuşlar'),tr('PC mikseri'),tr('Efektler')].map((t,i) => {
       const id = ['keys','audio','fx'][i]
       return button(id,t,'',mode===id ? 'lit' : '')
     }).join('') + '</div><div id="pcStats"></div><div id="progress"></div><div id="board">' +

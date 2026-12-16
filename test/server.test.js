@@ -22,6 +22,10 @@ test('pairing, origin, session revocation, command allowlist, throttling', async
   const post = (path, body, cookie = '', origin = url) => fetch(url + path, {
     method: 'POST', headers: { origin, cookie, 'content-type': 'application/json' }, body: JSON.stringify(body)
   })
+  const page = await fetch(url + '/app.js')
+  assert.equal(page.headers.get('content-encoding'), 'gzip')
+  const again = await fetch(url + '/app.js', { headers: { 'if-none-match': page.headers.get('etag') } })
+  assert.equal(again.status, 304)
   assert.equal((await post('/state', {})).status, 401)
   assert.equal((await post('/pair', { pin }, '', 'https://example.com')).status, 403)
   const old = pin

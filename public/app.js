@@ -8,7 +8,7 @@ const reasons = {
   offline: tr('OBS Studio’yu aç ve WebSocket sunucusunun etkin olduğundan emin ol. Bağlantı otomatik kurulacak.')
 }
 let state = {}, tab = 'broadcast', online = false, busy = false
-let lastRender, pollTimer, toastTimer, generation = 0
+let lastRender, lastStatus, pollTimer, toastTimer, generation = 0
 
 async function api(path, data = {}) {
   const controller = new AbortController()
@@ -48,6 +48,8 @@ function screen(paired) {
     selected = kickProfile = undefined
     dragging = false
     $('statusbar').replaceChildren()
+    lastStatus = undefined
+    document.body.classList.remove('air')
     $('details').replaceChildren()
     lastRender = undefined
     $('pin').value = ''
@@ -61,20 +63,20 @@ function key(action, glyph, label, info = '', style = '') {
   return `<button class="key ${style}" data-action="${action}"><span class="topline">${icon(glyph)}<span>${info}</span></span><b>${escapeText(label)}</b></button>`
 }
 function pcControls() {
-  return group('SPOTIFY',actionButton('spotify',tr('Şarkı ara, listeler ve sıra'),'music','wide')) +
-    group('DISCORD', '<div class="grid">' +
+  return group('Spotify',actionButton('spotify',tr('Şarkı ara, listeler ve sıra'),'music','wide')) +
+    group('Discord', '<div class="grid">' +
     key('discordMic','mic',tr('Mikrofon aç / kapat'),'F13') +
     key('discordDeafen','headphones',tr('Kulaklık aç / kapat'),'F14') +
     '</div><p>' + tr('Kulaklığı kapatınca Discord mikrofonu da susturur.') + '</p>') +
-    group(tr('GENEL MEDYA TUŞLARI'), '<div class="grid triple">' +
+    group(tr('Genel medya tuşları'), '<div class="grid triple">' +
     key('previous', 'skip-back', tr('Önceki')) + key('playPause', 'play', tr('Oynat / Duraklat'), '', 'ready') +
     key('next', 'skip-forward', tr('Sonraki')) + '</div>') +
-    group(tr('SİSTEM SESİ'), '<div class="grid triple">' +
+    group(tr('Sistem sesi'), '<div class="grid triple">' +
     key('volumeDown', 'volume-1', tr('Azalt')) + key('volumeMute', 'volume-x', tr('Sessiz / Aç')) +
     key('volumeUp', 'volume-2', tr('Artır')) + '</div>') +
-    group(tr('KISAYOLLAR'), actionButton('windows',tr('Açık pencereler'),'panels-top-left','wide') + '<div class="grid">' + key('desktop', 'panels-top-left', tr('Masaüstü')) +
-    key('openObs', 'monitor-play', tr('OBS Studio’yu aç')) +
-    key('openSpotify', 'music', tr('Spotify aç')) + key('openDiscord', 'messages-square', tr('Discord aç')) + '</div>')
+    group(tr('Kısayollar'), actionButton('windows',tr('Açık pencereler'),'panels-top-left','wide') + '<div class="grid quick">' + actionButton('desktop', tr('Masaüstü'), 'monitor') +
+    actionButton('openObs', tr('OBS Studio’yu aç'), 'monitor-play') +
+    actionButton('openSpotify', tr('Spotify aç'), 'music') + actionButton('openDiscord', tr('Discord aç'), 'messages-square') + '</div>')
 }
 let playerTimer, playerGeneration = 0, chosenApp, player, playerBusy = false
 const players = $('players')
@@ -194,13 +196,13 @@ function options(names, active) {
   return names.map((name, i) => `<option value="${i}" ${name === active ? 'selected' : ''}>${escapeText(name)}</option>`).join('')
 }
 function sceneList() {
-  return state.scenes.map((name, i) => {
+  return '<div class="scenes">' + state.scenes.map((name, i) => {
     const program = name === state.current
     const preview = state.studio && name === state.preview
-    return `<button class="scene" data-action="scene-${i}" aria-pressed="${program}">
-      <span>${String(i + 1).padStart(2, '0')}</span>${escapeText(name)}${preview ? '<em>' + tr('Önizleme') + '</em>' : icon(program ? 'check' : 'chevron-right')}
+    return `<button class="scene ${preview ? 'preview' : ''} ${program && state.streaming ? 'air' : ''}" data-action="scene-${i}" aria-pressed="${program}">
+      <i></i>${escapeText(name)}${preview ? '<em>' + tr('Önizleme') + '</em>' : ''}
     </button>`
-  }).join('')
+  }).join('') + '</div>'
 }
 function broadcastControls() {
   const { streaming, recording, paused, audio, studio, preview, replay, camera } = state
@@ -218,11 +220,11 @@ function broadcastControls() {
     actionButton('replay', replay ? tr('Tamponu durdur') : tr('Tamponu başlat'), 'refresh-cw') +
     actionButton('saveReplay', tr('Klip kaydet'), 'save', '', !replay) + '</div>' : '') +
     (typeof camera === 'boolean' ? actionButton('camera', camera ? tr('Sanal kamerayı kapat') : tr('Sanal kamerayı aç'), 'video', 'wide') : '')
-  return '<div>' + group('OBS STUDIO', '<div class="grid">' + output + '</div>' + recordingTools +
+  return '<div>' + group('OBS Studio', '<div class="grid">' + output + '</div>' + recordingTools +
       '<div id="stats"></div>' + (state.scenes.includes(localStorage.getItem('breakScene')) ? actionButton('breakScene',tr('Molaya geç ve mikrofonları sustur'),'mic-off','danger wide') : ''), state.reconnecting ? tr('Yeniden bağlanıyor') : paused ? tr('Kayıt duraklatıldı') : streaming ? tr('Canlı') : tr('Yayın kapalı')) +
-    (quick ? group(tr('HIZLI SES'), '<div class="grid quick">' + quick + '</div>', tr('Dokunarak sustur / aç')) : '') + '</div>' +
-    '<div>' + group(tr('SAHNELER'), sceneList() + (studio && preview ? actionButton('take', tr('Programa al') + ' · ' + preview, 'arrow-right', 'primary') : ''),
-      studio ? tr('Dokunarak önizle') : tr('Anında geçiş')) + (tools ? group(tr('YAYIN ARAÇLARI'), tools) : '') + '</div>'
+    (quick ? group(tr('Hızlı ses'), '<div class="grid quick">' + quick + '</div>', tr('Dokunarak sustur / aç')) : '') + '</div>' +
+    '<div>' + group(tr('Sahneler'), sceneList() + (studio && preview ? actionButton('take', tr('Programa al') + ' · ' + preview, 'arrow-right', 'primary') : ''),
+      studio ? tr('Dokunarak önizle') : tr('Anında geçiş')) + (tools ? group(tr('Yayın araçları'), tools) : '') + '</div>'
 }
 
 function sourceControls() {
@@ -242,9 +244,9 @@ function sourceControls() {
       <button aria-label="${item.locked ? tr('Kilidi kaldır') : tr('Kilitle')}" data-action="lock-${i}" class="round">${icon(item.locked ? 'lock' : 'lock-open')}</button>
       <button aria-label="${item.enabled ? tr('Gizle') : tr('Göster')}" data-action="visible-${i}" class="round ${item.enabled ? 'lit' : ''}">${icon(item.enabled ? 'eye' : 'eye-off')}</button>
     </div>`).join('')
-  return '<div>' + group(tr('SAHNE SEÇ'), selector + buttons + actionButton('gallery',tr('Tüm sahneleri görüntüle'),'layout-grid','wide'), program ? tr('Programda') : tr('Düzenleme')) +
-    group(tr('GEÇİŞ'), transitionControls) + '</div>' +
-    group(tr('KAYNAKLAR'), rows || '<p>' + (items ? tr('Bu sahnede kaynak yok.') : tr('Kaynaklar okunamadı.')) + '</p>', tr('Ayrıntılar için ada dokun'))
+  return '<div>' + group(tr('Sahne seç'), selector + buttons + actionButton('gallery',tr('Tüm sahneleri görüntüle'),'layout-grid','wide'), program ? tr('Programda') : tr('Düzenleme')) +
+    group(tr('Geçiş'), transitionControls) + '</div>' +
+    group(tr('Kaynaklar'), rows || '<p>' + (items ? tr('Bu sahnede kaynak yok.') : tr('Kaynaklar okunamadı.')) + '</p>', tr('Ayrıntılar için ada dokun'))
 }
 function gain(db) { return db <= -60 ? '−∞ dB' : db.toFixed(1).replace('.', lang === 'tr' ? ',' : '.') + ' dB' }
 function mixerControls() {
@@ -256,13 +258,13 @@ function mixerControls() {
         <div><b>${escapeText(a.name)}</b><small>${sourceKinds[a.kind] || tr('Ses')} · ${a.muted ? tr('Sessiz') : tr('Açık')}</small></div>
         <button data-action="audio-${i}" class="round" aria-label="${tr('Ses ayarları')}">${icon('sliders-horizontal')}</button>
       </div>
-      <meter data-meter="${i}" min="0" max="100" low="75" high="95" optimum="0" value="0"></meter>
+      <div class="meter" aria-hidden="true"><i data-meter="${i}"></i></div>
       ${Number.isFinite(a.db) ? `<div class="fader"><input type="range" aria-label="${tr('Ses düzeyi')}" data-volume="${i}" min="-60" max="0" step="0.1" value="${a.db}"><output>${gain(a.db)}</output></div>` : ''}
     </article>`
   })
   return [true, false].map(main => {
     const html = channels.filter((_, i) => (state.audio[i].main !== false) === main).join('')
-    return html ? group(main ? tr('GİRİŞ VE ÇIKIŞLAR') : tr('DİĞER KAYNAKLAR'), html, main ? tr('OBS ses mikseri') : tr('Kaynağa bağlı ses')) : ''
+    return html ? group(main ? tr('Giriş ve çıkışlar') : tr('Diğer kaynaklar'), html, main ? tr('OBS ses mikseri') : tr('Kaynağa bağlı ses')) : ''
   }).join('') || '<p>' + tr('Ses kaynağı yok.') + '</p>'
 }
 async function meters() {
@@ -270,7 +272,7 @@ async function meters() {
   if (tab !== 'mixer' || !online || !state.connected || document.hidden || $('deck').hidden) return
   try {
     const peaks = new Map(await api('levels'))
-    document.querySelectorAll('[data-meter]').forEach(el => { el.value = peaks.get(state.audio[el.dataset.meter]?.name) || 0 })
+    document.querySelectorAll('[data-meter]').forEach(el => { el.style.transform = `scaleX(${1 - (peaks.get(state.audio[el.dataset.meter]?.name) || 0) / 100})` })
   } catch { /* State polling owns connection errors. */ }
   clearTimeout(metersTimer)
   metersTimer = setTimeout(meters, 170)
@@ -282,15 +284,15 @@ function kickControls() {
     const chat = slug ? `<p id="kickLive"></p><iframe title="${tr('Kick sohbeti')}" src="${url}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
     <a class="out" href="${url}" rel="noopener noreferrer" target="_blank">${tr('Sohbeti Kick’te aç')} ${icon('external-link')}</a>` : ''
   const setup = '<p>' + tr('Yazmak ve moderasyon için bilgisayarda Kick-Bagla.cmd dosyasını açıp hesabını bağla.') + '</p>'
-  const tools = kickProfile?.slug ? group(tr('SOHBET'), '<textarea id="draft" rows="3" maxlength="500" placeholder="' + tr('Sohbete bir mesaj yaz…') + '" aria-label="' + tr('Kick mesajı') + '"></textarea>' +
+  const tools = kickProfile?.slug ? group(tr('Sohbet'), '<textarea id="draft" rows="3" maxlength="500" placeholder="' + tr('Sohbete bir mesaj yaz…') + '" aria-label="' + tr('Kick mesajı') + '"></textarea>' +
       actionButton('template',tr('Hazır mesajlar'),'messages-square','wide') +
       actionButton('message', tr('Mesaj gönder'), 'send', 'primary') +
     '<div class="row">' + actionButton('title', tr('Yayın başlığı')) + actionButton('moderate', tr('Moderasyon')) + '</div>' +
     actionButton('category', tr('Kategori değiştir'), 'layers-3', 'wide') +
     actionButton('delete', tr('Mesaj kimliğiyle sil'), '', 'wide danger')) :
-    group(tr('KANAL'), actionButton('chooseKick', slug ? tr('Kanalı değiştir') : tr('Kanal adı gir'), 'messages-square', 'wide') +
+    group(tr('Kanal'), actionButton('chooseKick', slug ? tr('Kanalı değiştir') : tr('Kanal adı gir'), 'messages-square', 'wide') +
       (kickProfile?.error === 'auth' ? '<p>' + tr('Kick oturumu yenilenemedi.') + '</p>' : '') + setup)
-  return group('KICK', chat, escapeText(slug || tr('Sohbet'))) + tools
+  return group('Kick', chat, escapeText(slug || tr('Sohbet'))) + tools
 }
 
 function render() {
@@ -304,10 +306,12 @@ function render() {
   $('link').classList.toggle('off', !online)
   for (const id of tabs) $(id).setAttribute('aria-pressed', String(tab === id))
   $('statusbar').hidden = !online || !state.connected
+  document.body.classList.toggle('air', online && !!state.streaming)
   if (online && state.connected) {
-    $('statusbar').innerHTML = '<span>' + escapeText(state.current || 'OBS Studio') + '</span><strong class="' +
-      (state.streaming ? 'on' : '') + '">' + (state.streaming ? '● ' + escapeText(state.time) : tr('Yayın kapalı')) +
-      '</strong>' + (state.recording ? '<strong class="on">' + (state.paused ? 'Ⅱ ' : 'REC ') + escapeText(state.recordTime) + '</strong>' : '')
+    const status = '<b>' + escapeText(state.current || 'OBS Studio') + '</b><span><strong class="' +
+      (state.streaming ? 'on' : '') + '">' + (state.streaming ? tr('Canlı') + ' ' + escapeText(state.time) : tr('Yayın kapalı')) +
+      '</strong>' + (state.recording ? '<strong class="rec">' + (state.paused ? 'Ⅱ ' : 'REC ') + escapeText(state.recordTime) + '</strong>' : '') + '</span>'
+    if (status !== lastStatus) $('statusbar').innerHTML = lastStatus = status
   }
   const html = !online ? `<div class="notice">${icon('wifi-off')}<h2>${tr('Bilgisayara ulaşılamıyor')}</h2><p>${tr('Wi-Fi bağlantısını ve Mobile Streamdeck penceresini kontrol et. Yeniden deneniyor…')}</p></div>`
     : tab === 'panel' ? '' : tab === 'computer' ? pcControls() : tab === 'kick' ? kickControls()
@@ -513,19 +517,19 @@ async function showDetails(type, target) {
   if (type === 'source') {
     const item = state.items?.find(i => i.id === target.id && i.parent === target.parent && i.name === target.name)
     if (!item) return $('sheet').close()
-    body = group(tr('KATMAN SIRASI'), '<div class="row">' +
+    body = group(tr('Katman sırası'), '<div class="row">' +
       actionButton('up', tr('Yukarı'), 'arrow-up', '', item.locked || item.index === item.count - 1) +
       actionButton('down', tr('Aşağı'), 'arrow-down', '', item.locked || !item.index) + '</div>', item.locked ? tr('Kilitli') : '')
     if (item.transform && !item.locked) {
       const field = (id,label,v) => '<label>' + label + '<input type="number" required step="any" id="' + id + '" value="' + Number(v) + '"></label>'
       const t = item.transform
-      body += group(tr('KONUM VE ÖLÇEK'),'<div class="row">' + field('posX',tr('X (piksel)'),t.x) + field('posY',tr('Y (piksel)'),t.y) + '</div>' +
+      body += group(tr('Konum ve ölçek'),'<div class="row">' + field('posX',tr('X (piksel)'),t.x) + field('posY',tr('Y (piksel)'),t.y) + '</div>' +
         (t.bounded ? '<p>' + tr('Bu kaynağın boyutunu OBS sınırları belirliyor.') + '</p>' : '<div class="row">' + field('sizeX',tr('Genişlik %'),t.scaleX*100) + field('sizeY',tr('Yükseklik %'),t.scaleY*100) + '</div>') +
         actionButton('transform',tr('Konumu uygula')))
     }
     if (item.kind === 'browser_source') body += actionButton('refreshBrowser', tr('Tarayıcı kaynağını yenile'), 'refresh-cw')
     if (['ffmpeg_source', 'vlc_source'].includes(item.kind)) {
-      body += group(tr('MEDYA'), '<div class="grid">' + [tr('Oynat'), tr('Duraklat'), tr('Durdur'), tr('Başa dön')]
+      body += group(tr('Medya'), '<div class="grid">' + [tr('Oynat'), tr('Duraklat'), tr('Durdur'), tr('Başa dön')]
         .map((label, i) => actionButton('media-' + i, label)).join('') + '</div>')
     }
   } else {
@@ -535,13 +539,13 @@ async function showDetails(type, target) {
       body += '<label>' + tr('Aygıt') + '<select id="deviceList"><option value="">' + tr('Aygıt seç') + '</option>' + options(names, info.devices.find(d => d.selected)?.name) + '</select></label>'
     }
     if (info.monitor >= 0) body += '<label>' + tr('Ses izleme') + '<select id="monitorMode">' + options(modes, modes[info.monitor]) + '</select></label>'
-    if (info.tracks) body += group(tr('SES İZLERİ'), '<div class="tracks">' + Object.entries(info.tracks).map(([n, on]) =>
+    if (info.tracks) body += group(tr('Ses izleri'), '<div class="tracks">' + Object.entries(info.tracks).map(([n, on]) =>
       `<button data-action="track-${Number(n)}" aria-pressed="${on}">${Number(n)}</button>`).join('') + '</div>')
     if (info.balance != null) body += `<label>${tr('Sol / sağ dengesi')}<input id="balance" type="range" min="0" max="100" value="${Math.round(info.balance * 100)}"></label>` +
       actionButton('center', tr('Ortala'))
     if (info.offset != null) body += `<label>${tr('Ses gecikmesi (ms)')}<input id="offset" type="number" min="-950" max="20000" value="${info.offset}" required></label>` + actionButton('offset', tr('Gecikmeyi uygula'))
   }
-  if (info.filters.length) body += group(tr('FİLTRELER'), info.filters.map((filter, i) =>
+  if (info.filters.length) body += group(tr('Filtreler'), info.filters.map((filter, i) =>
     actionButton('filter-' + i, filter.name, filter.enabled ? 'check' : 'x', filter.enabled ? 'audible' : '') +
     (filter.fields || []).map((field,j) => '<label>' + escapeText(tr(field.label)) +
       '<input id="param-' + i + '-' + j + '" type="number" required min="' + field.min + '" max="' + field.max +
@@ -680,6 +684,10 @@ $('settings').onclick = () => {
 $('langSwitch').textContent = lang === 'tr' ? 'English' : 'Türkçe'
 $('langSwitch').onclick = () => setLang(lang === 'tr' ? 'en' : 'tr')
 $('close').onclick = () => $('sheet').close()
+$('sheet').onclick = event => {
+  const box = $('sheet').getBoundingClientRect()
+  if (event.target === $('sheet') && (event.clientY < box.top || event.clientY > box.bottom || event.clientX < box.left || event.clientX > box.right)) $('sheet').close()
+}
 $('sheet').onclose = () => {
   if (!$('sheet').open) { detailId++; $('details').replaceChildren() }
 }

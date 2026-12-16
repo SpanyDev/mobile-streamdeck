@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { gzipSync } from 'node:zlib'
 import { networkInterfaces } from 'node:os'
 import { BlockList } from 'node:net'
 import { randomBytes, randomInt, createHash } from 'node:crypto'
@@ -39,7 +40,9 @@ function assets() {
   }).join('')
   const html = files.get('/')[1].toString().replace('<!-- icons -->', sprite)
   files.set('/', ['text/html', html])
-  return files
+  return new Map([...files].map(([path, [type, content]]) => [path, {
+    type, content, zipped: type.startsWith('image/') ? null : gzipSync(content), tag: '"' + digest(content).slice(0, 20) + '"'
+  }]))
 }
 
 const digest = value => createHash('sha256').update(value).digest('hex')
@@ -80,9 +83,15 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
     const host = network.address + ':' + req.socket.localPort
     if (!allowed.check(req.socket.remoteAddress) || req.headers.host !== host) return reply(403)
     if (req.method === 'GET' && files.has(req.url)) {
-      const [type, content] = files.get(req.url)
-      res.writeHead(200, { 'Content-Type': type + '; charset=utf-8' })
-      return res.end(content)
+      // The phone keeps these files and only asks whether they changed.
+      const { type, content, zipped, tag } = files.get(req.url)
+      res.setHeader('Cache-Control', 'no-cache')
+      res.setHeader('Vary', 'Accept-Encoding')
+      res.setHeader('ETag', tag)
+      if (req.headers['if-none-match'] === tag) return res.writeHead(304).end()
+      const gzip = zipped && /\bgzip\b/.test(req.headers['accept-encoding'])
+      res.writeHead(200, { 'Content-Type': type + '; charset=utf-8', ...gzip && { 'Content-Encoding': 'gzip' } })
+      return res.end(gzip ? zipped : content)
     }
     if (req.method !== 'POST' || req.headers.origin !== 'http://' + host) return reply(403)
     const signedIn = () => session && Date.now() < expiresAt && req.headers.cookie?.split(/;\s*/).some(pair => pair.startsWith('streamdeck=') && digest(pair.slice(11)) === session)

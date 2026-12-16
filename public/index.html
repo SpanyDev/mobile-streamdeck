@@ -19,7 +19,8 @@
   <svg aria-hidden="true" width="0" height="0" class="sprite"><!-- icons --></svg>
   <main>
     <header>
-      <div class="brand"><img src="/icon.png" width="34" height="34" alt="">Mobile Streamdeck</div>
+      <div class="brand"><img src="/icon.png" width="34" height="34" alt=""><span>Mobile Streamdeck</span></div>
+      <div id="statusbar" hidden></div>
       <div id="device" hidden>
         <span class="indicator" id="link">Bağlı</span>
         <button class="round" id="settings" aria-label="Ayarlar"><svg><use href="#settings-2"/></svg></button>
@@ -61,7 +62,6 @@
       <button type="button" id="langSwitch"></button>
     </section>
     <section id="deck" hidden>
-      <div id="statusbar" hidden></div>
       <nav aria-label="Kontrol paneli">
         <button id="panel" aria-pressed="false"><svg><use href="#layout-grid"/></svg>Panel</button>
         <button id="broadcast" aria-pressed="true"><svg><use href="#radio"/></svg>Yayın</button>
@@ -77,7 +77,7 @@
     <p id="loading">Bağlantı kontrol ediliyor…</p>
   </main>
   <dialog id="sheet" aria-labelledby="heading">
-    <div class="sheetTop"><h2 id="heading"></h2><button id="close" aria-label="Kapat" class="round"><svg><use href="#x"/></svg></button></div>
+    <div class="sheetTop"><h2 id="heading" tabindex="-1" autofocus></h2><button id="close" aria-label="Kapat" class="round"><svg><use href="#x"/></svg></button></div>
     <div id="details"></div>
   </dialog>
   <div id="toast" role="status" hidden></div>
