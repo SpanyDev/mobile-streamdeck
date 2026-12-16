@@ -1,0 +1,26 @@
+{
+  "name": "kumanda",
+  "version": "1.0.0",
+  "description": "Control OBS Studio, Windows audio, Spotify, Discord and Kick from your iPhone",
+  "license": "MIT",
+  "repository": "github:SpanyDev/kumanda",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node audio-install.js && node server.js",
+    "test": "node --test test/*.test.js",
+    "test:ui": "playwright test test/mobile.spec.js --browser=webkit"
+  },
+  "type": "module",
+  "dependencies": {
+    "lucide-static": "^1.93.0",
+    "obs-websocket-js": "^5.0.8",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "ws": "^8.23.3"
+  },
+  "private": true
+}
