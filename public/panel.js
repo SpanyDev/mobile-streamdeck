@@ -1,4 +1,3 @@
-// Personal controls live on this device. Commands use the same authenticated routes as the main deck.
 window.workbenchUI = (() => {
   const root = $('workbench')
   const studio = (action, key, value) => api('studio', { action, key, value, output: action === 'play' ? localStorage.getItem('effects.output') : undefined })

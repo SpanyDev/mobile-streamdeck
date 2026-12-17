@@ -1,4 +1,3 @@
-// Pairing page for the computer that runs Mobile Streamdeck. The server only serves it to this machine.
 const $ = id => document.getElementById(id)
 const states = {
   online: ['online', tr('Telefon bağlı')],

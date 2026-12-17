@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node audio-install.js && node server.js",
+    "start": "node src/audio-install.js && node src/server.js",
     "test": "node --test test/*.test.js",
     "test:ui": "playwright test test/mobile.spec.js --browser=webkit"
   },

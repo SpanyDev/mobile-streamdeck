@@ -49,7 +49,7 @@ Start a track on the computer and open the **Computer** tab. Choose the player a
 Search, playlists, queue and saving songs need a Spotify connection.
 
 1. Create a Web API app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard). Set the Redirect URI to exactly `http://127.0.0.1:8790/callback`.
-2. Run **Connect-Spotify.cmd** and open <http://127.0.0.1:8790> on the same computer. Enter the Client ID and authorize. No Client Secret is needed. Tokens are protected with Windows DPAPI in `%LOCALAPPDATA%\MobileStreamdeck\spotify.dat`.
+2. Right-click the tray icon and choose **Connect account → Spotify**. The connection page opens at <http://127.0.0.1:8790>. Enter the Client ID and authorize. No Client Secret is needed. Tokens are protected with Windows DPAPI in `%LOCALAPPDATA%\MobileStreamdeck\spotify.dat`.
 3. Select the computer as the playback device in Spotify. Spotify Premium may be required.
 
 ## Kick
@@ -57,9 +57,9 @@ Search, playlists, queue and saving songs need a Spotify connection.
 To read chat, open **Kick → Enter channel name**. Sending messages, changing the title or category, and moderation need authorization.
 
 1. Create an app in the [Kick developer settings](https://kick.com/settings/developer). Set the redirect URL to exactly `http://localhost:8789/callback`. You do not need a webhook or an open router port.
-2. Run **Connect-Kick.cmd** and open <http://localhost:8789> on the same computer within 10 minutes.
+2. Right-click the tray icon and choose **Connect account → Kick**. The connection page opens at <http://localhost:8789> and stays available for 10 minutes.
 3. Enter the Client ID and Client Secret, then approve access. The scopes are `channel:read`, `channel:write`, `chat:write`, `moderation:ban` and `moderation:chat_message:manage`. Credentials are protected with Windows DPAPI in `%LOCALAPPDATA%\MobileStreamdeck\kick.dat` and are never sent to the phone.
-4. Restart Mobile Streamdeck.
+4. Choose **Restart** in the tray menu.
 
 Moderation supports timeouts of 1, 5, 10 and 60 minutes, permanent bans and unbans. Deleting one message needs its Kick message ID (UUID).
 

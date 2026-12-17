@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createStudio } from '../studio.js'
+import { createStudio } from '../src/studio.js'
 
 test('audio only accepts local effects and valid volumes', async t => {
   const studio = createStudio()

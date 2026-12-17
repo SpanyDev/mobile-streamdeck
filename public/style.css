@@ -146,7 +146,6 @@ dialog button:not(.round) { width: 100%; min-height: 52px; margin-top: 12px }
 #statusbar strong { font-weight: 600 }
 #statusbar .on, #statusbar .rec { color: var(--red) }
 .indicator:not(.off) { font-size: 0 }
-/* On air: the whole phone carries the tally light. */
 .air::after { content: ''; position: fixed; inset: 0; z-index: 4; border: 3px solid var(--air); pointer-events: none }
 #controls > *, #controls section, .row > * { min-width: 0 }
 #controls p { font-size: 14px; margin-top: 12px }
@@ -178,7 +177,6 @@ textarea { resize: vertical; display: block }
 .round:not(.audible,.lit,.quiet) { color: #c2c6cc; background: #2a2d31 }
 .channel { padding: 12px 14px 5px; margin-bottom: 12px }
 .channelTop > div { min-width: 0; flex: 1 }
-/* Same zones as the OBS mixer: -20 dB and -9 dB on a 60 dB scale. The cover slides away as the level rises. */
 .meter { height: 8px; margin-top: 12px; border-radius: 4px; overflow: hidden; background: linear-gradient(90deg,#7fce4f 66.7%,var(--amber) 66.7% 85%,var(--air) 85%) }
 .meter i { display: block; height: 100%; background: #33373a; transform-origin: right; transition: transform .17s linear }
 .fader { gap: 13px }

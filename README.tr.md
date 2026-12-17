@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="88" alt="">
+<img src="docs/icon.svg" width="88" alt="">
 
 # Mobile Streamdeck
 
@@ -41,7 +41,7 @@ Windows, [Node.js 22 veya üzeri](https://nodejs.org), OBS Studio 28 veya üzeri
 ```powershell
 git clone https://github.com/SpanyDev/mobile-streamdeck.git
 cd mobile-streamdeck
-.\Baslat.cmd
+.\Start.cmd
 ```
 
 1. OBS’de **Araçlar → WebSocket Sunucusu Ayarları** bölümünü aç. Sunucuyu ve kimlik doğrulamayı etkinleştir.
@@ -49,9 +49,9 @@ cd mobile-streamdeck
 3. Sayfada görünen altı haneli kodu gir.
 4. Uygulama gibi kullanmak için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğine dokun.
 
-Sonraki açılışlarda Başlat menüsündeki **Mobile Streamdeck** kısayolunu kullan veya tepsi menüsünden **Windows açılınca başlat** seçeneğini aç. Eski konsol penceresini istersen `Baslat.cmd console` komutunu çalıştır.
+Sonraki açılışlarda Başlat menüsündeki **Mobile Streamdeck** kısayolunu kullan veya tepsi menüsünden **Windows açılınca başlat** seçeneğini aç. Eski konsol penceresini istersen `Start.cmd console` komutunu çalıştır.
 
-Spotify kitaplığı ve Kick sohbetine yazmak için hesabını bir kez `Spotify-Bagla.cmd` ve `Kick-Bagla.cmd` ile bağla. Ayrıntılar **[kullanım rehberinde](docs/REHBER.md)**.
+Spotify kitaplığı ve Kick sohbetine yazmak için hesabını bir kez bağla: tepsi simgesine sağ tıklayıp **Hesap bağla** seçeneğini kullan. Ayrıntılar **[kullanım rehberinde](docs/REHBER.md)**.
 
 ## Güvenlik
 

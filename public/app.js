@@ -273,7 +273,7 @@ async function meters() {
   try {
     const peaks = new Map(await api('levels'))
     document.querySelectorAll('[data-meter]').forEach(el => { el.style.transform = `scaleX(${1 - (peaks.get(state.audio[el.dataset.meter]?.name) || 0) / 100})` })
-  } catch { /* State polling owns connection errors. */ }
+  } catch {}
   clearTimeout(metersTimer)
   metersTimer = setTimeout(meters, 170)
 }
@@ -283,7 +283,7 @@ function kickControls() {
   const url = 'https://kick.com/popout/' + encodeURIComponent(slug) + '/chat'
     const chat = slug ? `<p id="kickLive"></p><iframe title="${tr('Kick sohbeti')}" src="${url}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
     <a class="out" href="${url}" rel="noopener noreferrer" target="_blank">${tr('Sohbeti Kick’te aç')} ${icon('external-link')}</a>` : ''
-  const setup = '<p>' + tr('Yazmak ve moderasyon için bilgisayarda Kick-Bagla.cmd dosyasını açıp hesabını bağla.') + '</p>'
+  const setup = '<p>' + tr('Yazmak ve moderasyon için bilgisayardaki tepsi simgesinden Hesap bağla → Kick seçeneğini aç.') + '</p>'
   const tools = kickProfile?.slug ? group(tr('Sohbet'), '<textarea id="draft" rows="3" maxlength="500" placeholder="' + tr('Sohbete bir mesaj yaz…') + '" aria-label="' + tr('Kick mesajı') + '"></textarea>' +
       actionButton('template',tr('Hazır mesajlar'),'messages-square','wide') +
       actionButton('message', tr('Mesaj gönder'), 'send', 'primary') +

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { once } from 'node:events'
-import { makeServer } from '../server.js'
+import { makeServer } from '../src/server.js'
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'tr-TR' })
 test('mobile pairing and controller', async ({ page }, testInfo) => {

@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { WebSocketServer } from 'ws'
-import { createObs } from '../obs.js'
-import { makeServer, findLan } from '../server.js'
+import { createObs } from '../src/obs.js'
+import { makeServer, findLan } from '../src/server.js'
 
 test('Wi-Fi preferred, virtual and public addresses ignored', () => {
   const item = address => [{ address, family: 'IPv4', cidr: address + '/24' }]

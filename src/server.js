@@ -31,12 +31,12 @@ function assets() {
     '/host': 'text/html', '/host.js': 'text/javascript', '/host.css': 'text/css'
   })) {
     const name = path === '/' ? '/index.html' : path === '/host' ? '/host.html' : path
-    files.set(path, [type, readFileSync(new URL('./public' + name, import.meta.url))])
+    files.set(path, [type, readFileSync(new URL('../public' + name, import.meta.url))])
   }
   const icons = 'radio circle-dot mic mic-off volume-2 volume-x volume-1 monitor monitor-play panels-top-left skip-back skip-forward play settings-2 x check wifi wifi-off arrow-right chevron-right unplug layers-3 sliders-horizontal messages-square eye eye-off lock lock-open arrow-up arrow-down pause camera refresh-cw save send external-link audio-lines video clapperboard headphones ellipsis bookmark'.split(' ')
   icons.push('layout-grid','plus','pencil','timer','music','sparkles','trash-2','move','zap','heart','gamepad-2')
   const sprite = icons.map(name => {
-    const svg = readFileSync(new URL('./node_modules/lucide-static/icons/' + name + '.svg', import.meta.url), 'utf8')
+    const svg = readFileSync(new URL('../node_modules/lucide-static/icons/' + name + '.svg', import.meta.url), 'utf8')
     return svg.replace(/<svg[^>]*>/, '<symbol id="' + name + '" viewBox="0 0 24 24">').replace('</svg>', '</symbol>')
   }).join('')
   const html = files.get('/')[1].toString().replace('<!-- icons -->', sprite)
@@ -60,7 +60,7 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
         session = saved.hash
         expiresAt = saved.until
       }
-    } catch { /* This computer may not have a remembered device. */ }
+    } catch {}
   }
   let attempts = [], commands = []
   const lastLaunch = new Map()
@@ -84,7 +84,6 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
     }
     const host = network.address + ':' + req.socket.localPort
     if (!allowed.check(req.socket.remoteAddress) || req.headers.host !== host) return reply(403)
-    // The pairing page shows the code, so only the computer running the server may open it.
     const local = req.socket.remoteAddress === req.socket.localAddress
     if (req.url.startsWith('/host') && !local) return reply(404)
     if (req.method === 'GET' && req.url === '/host/state') {
@@ -94,7 +93,6 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
       return reply(200, { url, qr: qr.image, pin, expires: pinAt + 600000, phone: !paired ? 'none' : Date.now() - lastSeen < 15000 ? 'online' : 'paired' })
     }
     if (req.method === 'GET' && files.has(req.url)) {
-      // The phone keeps these files and only asks whether they changed.
       const { type, content, zipped, tag } = files.get(req.url)
       res.setHeader('Cache-Control', 'no-cache')
       res.setHeader('Vary', 'Accept-Encoding')
@@ -210,7 +208,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const port = 8787
   const url = 'http://' + network.address + ':' + port
-  // Started from the tray icon: no console window, the pairing page shows the code instead.
   const tray = process.env.STREAMDECK_TRAY === '1'
   const data = join(process.env.LOCALAPPDATA,'MobileStreamdeck')
   const qr = tray ? '' : await QRCode.toString(url, { type: 'terminal', small: true })

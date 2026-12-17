@@ -10,7 +10,6 @@ const keys = new Map([
   ['previous', 177], ['playPause', 179], ['next', 176], ['desktop', 68]
 ])
 
-// Only numeric key codes from the map above are sent to the helper.
 const helper = `
 $ErrorActionPreference = 'Stop'
 Add-Type -TypeDefinition @'
@@ -53,7 +52,7 @@ export function lineHelper(script) {
   function start() {
     const exe = join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
     const proc = spawn(exe, ['-NoProfile', '-NonInteractive', '-EncodedCommand',
-      Buffer.from(script, 'utf16le').toString('base64')], { cwd: import.meta.dirname, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] })
+      Buffer.from(script, 'utf16le').toString('base64')], { cwd: join(import.meta.dirname, '..'), windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] })
     child = proc
     const fail = () => {
       if (child !== proc) return

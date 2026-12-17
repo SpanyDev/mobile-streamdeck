@@ -1,4 +1,3 @@
-// Turkish text is the key, English is the value. Missing keys fall back to Turkish.
 const en = {
   "Ayarlar": "Settings",
   "Bilgisayarını eşleştir": "Pair your computer",
@@ -139,7 +138,7 @@ const en = {
   "Ses kaynağı yok.": "No audio sources.",
   "Kick sohbeti": "Kick chat",
   "Sohbeti Kick’te aç": "Open chat on Kick",
-  "Yazmak ve moderasyon için bilgisayarda Kick-Bagla.cmd dosyasını açıp hesabını bağla.": "To chat and moderate, run Connect-Kick.cmd on the computer and link your account.",
+  "Yazmak ve moderasyon için bilgisayardaki tepsi simgesinden Hesap bağla → Kick seçeneğini aç.": "To chat and moderate, choose Connect account → Kick from the tray icon on the computer.",
   "Sohbete bir mesaj yaz…": "Write a chat message…",
   "Kick mesajı": "Kick message",
   "Hazır mesajlar": "Saved messages",
@@ -389,7 +388,7 @@ const en = {
   "için kapatma isteği gönderilecek. Kaydetme sorusu bilgisayarda görünebilir.": "will be asked to close. A save prompt may appear on the computer.",
   "Kapatma isteği gönder": "Send close request",
   "Hesap kontrol ediliyor…": "Checking account…",
-  "Bilgisayarda Spotify-Bagla.cmd dosyasını çalıştır ve hesabını bağla.": "Run Connect-Spotify.cmd on the computer and link your account.",
+  "Bilgisayardaki tepsi simgesinden Hesap bağla → Spotify seçeneğini aç.": "On the computer, choose Connect account → Spotify from the tray icon.",
   "Spotify uygulamasında bir parça başlat ve bu ekranı tekrar aç.": "Start a track in the Spotify app, then reopen this screen.",
   "Spotify Premium üyeliğini ve uygulama izinlerini kontrol et.": "Check your Spotify Premium plan and app permissions.",
   "Spotify istek sınırına ulaşıldı. Biraz sonra tekrar dene.": "Spotify rate limit reached. Try again shortly.",
@@ -432,7 +431,6 @@ function setLang(value) {
   location.reload()
 }
 
-// Translate the static page once. Everything else calls tr() while it renders.
 document.documentElement.lang = lang
 const texts = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
 while (texts.nextNode()) {

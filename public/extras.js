@@ -29,7 +29,7 @@ async function spotifyPanel() {
   dialog('Spotify','<p>' + tr('Hesap kontrol ediliyor…') + '</p>')
   const id = detailId
   let target, requestId = 0
-  const errors = {setup:tr('Bilgisayarda Spotify-Bagla.cmd dosyasını çalıştır ve hesabını bağla.'),
+  const errors = {setup:tr('Bilgisayardaki tepsi simgesinden Hesap bağla → Spotify seçeneğini aç.'),
     device:tr('Spotify uygulamasında bir parça başlat ve bu ekranı tekrar aç.'),
     permission:tr('Spotify Premium üyeliğini ve uygulama izinlerini kontrol et.'),
     limit:tr('Spotify istek sınırına ulaşıldı. Biraz sonra tekrar dene.'), request:tr('Spotify isteği tamamlanamadı.')}

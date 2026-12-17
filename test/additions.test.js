@@ -4,9 +4,9 @@ import { once } from 'node:events'
 import { mkdtemp,readFile,rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { createSpotify } from '../spotify.js'
-import { makeServer } from '../server.js'
-import { uploadEffect } from '../studio.js'
+import { createSpotify } from '../src/spotify.js'
+import { makeServer } from '../src/server.js'
+import { uploadEffect } from '../src/studio.js'
 
 test('Spotify refresh, search, queue, device selection, library and validation', async () => {
   const calls = []

@@ -7,7 +7,7 @@ import { writeFile } from 'node:fs/promises'
 import { lineHelper } from './windows.js'
 
 const run = promisify(execFile)
-const folder = join(import.meta.dirname, 'effects')
+const folder = join(import.meta.dirname, '..', 'effects')
 const sounds = () => readdirSync(folder, { withFileTypes: true })
   .filter(f => f.isFile() && /\.(wav|mp3)$/i.test(f.name)).map(f => f.name)
 const cpu = () => cpus().reduce(([idle, sum], { times }) =>

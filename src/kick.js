@@ -5,7 +5,6 @@ import { join } from 'node:path'
 const directory = join(process.env.LOCALAPPDATA || '.', 'MobileStreamdeck')
 const file = join(directory, 'kick.dat')
 
-// Windows DPAPI binds these credentials to the current Windows account.
 function protect(text, decrypt = false) {
   const operation = decrypt
     ? '[Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect([Convert]::FromBase64String($s),$null,"CurrentUser"))'

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createKick } from '../kick.js'
+import { createKick } from '../src/kick.js'
 
 test('Kick refreshes tokens, validates target and sends channel-scoped actions', async () => {
   const sent = []

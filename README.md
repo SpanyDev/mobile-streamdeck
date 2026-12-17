@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="88" alt="">
+<img src="docs/icon.svg" width="88" alt="">
 
 # Mobile Streamdeck
 
@@ -51,7 +51,7 @@ cd mobile-streamdeck
 
 Next time, open **Mobile Streamdeck** from the Start menu, or turn on **Start with Windows** in the tray menu. Run `Start.cmd console` if you prefer the old console window.
 
-Spotify library features and Kick chat need a one-time account link with `Connect-Spotify.cmd` and `Connect-Kick.cmd`. See the **[user guide](docs/GUIDE.md)**.
+Spotify library features and Kick chat need a one-time account link: right-click the tray icon and choose **Connect account**. See the **[user guide](docs/GUIDE.md)**.
 
 ## Security
 

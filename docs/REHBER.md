@@ -5,7 +5,7 @@
 ## İlk bağlantı
 
 1. Bilgisayarı ve iPhone’u güvendiğin aynı Wi-Fi ağına bağla.
-2. Windows’ta **Baslat.cmd** dosyasına çift tıkla. İlk kurulumda bağımlılıklar eksikse npm bunları indirir. Mobile Streamdeck sonra sistem tepsisinde bir simgeyle arka planda çalışır ve Başlat menüsüne **Mobile Streamdeck** kısayolunu ekler.
+2. Windows’ta **Start.cmd** dosyasına çift tıkla. İlk kurulumda bağımlılıklar eksikse npm bunları indirir. Mobile Streamdeck sonra sistem tepsisinde bir simgeyle arka planda çalışır ve Başlat menüsüne **Mobile Streamdeck** kısayolunu ekler.
 3. Tarayıcıda eşleştirme sayfası açılır. Sayfadaki QR kodunu iPhone kamerasıyla tara veya adresi Safari’ye yaz. Sayfayı tekrar açmak için tepsi simgesine tıkla.
 4. Ana ekrandan kullanmak için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğini kullan. Görünüyorsa **Web Uygulaması Olarak Aç** ayarını etkinleştir. Simgeyi açıp bilgisayarda görünen altı haneli kodu gir.
 5. **Bilgisayar** sekmesinden ses ve medya tuşlarını, masaüstünü gösterme kısayolunu ve OBS’yi açma düğmesini kullanabilirsin.
@@ -19,7 +19,7 @@
 - **Panel → Efektler** üzerinden dört hazır sesi kullan. Kendi WAV veya MP3 dosyanı bilgisayardaki `effects` klasörüne koyup Panel sekmesini yeniden aç. Her efektin sesini ayrı ayarla. Yeni efekt eskisini durdurur. Ses Windows’un varsayılan çıkışına gider. Yayına ulaşması için o çıkışın OBS tarafından yakalanması gerekir.
 - Discord mikrofon ve kulaklık tuşları sırasıyla F13 ve F14 gönderir. Discord tuş atamalarında bu tuşları ilgili eylemlerle eşleştir. Atama ekranında telefonundaki tuşa basarak kaydedebilirsin.
 - Arayüz telefonun diline göre Türkçe veya İngilizce açılır. **Ayarlar → Dil / Language** ile değiştir. Tepsi simgesi ve eşleştirme sayfası Windows dilini kullanır. `STREAMDECK_LANG=tr` veya `STREAMDECK_LANG=en` ortam değişkeni bunu geçersiz kılar.
-- Windows ses desteği için ilk başlatmada NAudio 1.10.0 paketi NuGet üzerinden indirilir ve SHA-256 özeti kontrol edilir. İnternet kesikse daha sonra **Baslat.cmd** dosyasını tekrar çalıştır.
+- Windows ses desteği için ilk başlatmada NAudio 1.10.0 paketi NuGet üzerinden indirilir ve SHA-256 özeti kontrol edilir. İnternet kesikse daha sonra **Start.cmd** dosyasını tekrar çalıştır.
 
 **Sahne → Görüntü al → Canlı önizleme başlat** ile görüntüyü yaklaşık saniyede bir yenileyebilirsin. Önizlemeyi kapatınca yenileme durur. Kilidi açık bir kaynak adına dokunduğunda X/Y konumunu ve OBS’nin izin verdiği durumlarda yatay ve dikey ölçeğini değiştirebilirsin.
 
@@ -38,7 +38,7 @@ Temel oynatıcı Windows medya oturumlarını kullanır. Aynı uygulamada birden
 Şarkı arama, kitaplığa kaydetme, çalma listeleri ve sıra için isteğe bağlı Spotify bağlantısını kur.
 
 1. [Spotify geliştirici panelinde](https://developer.spotify.com/dashboard) Web API uygulaması oluştur. Redirect URI olarak tam olarak `http://127.0.0.1:8790/callback` ekle.
-2. **Spotify-Bagla.cmd** dosyasını çalıştır. Aynı bilgisayarda [Spotify bağlantı ekranını](http://127.0.0.1:8790) aç. Client ID değerini gir ve Spotify’da yetkilendir. Client Secret gerekmez. Belirteçler Windows DPAPI ile korunarak `%LOCALAPPDATA%\MobileStreamdeck\spotify.dat` konumuna yazılır.
+2. Tepsi simgesine sağ tıklayıp **Hesap bağla → Spotify** seçeneğini seç. [Spotify bağlantı ekranı](http://127.0.0.1:8790) tarayıcıda açılır. Client ID değerini gir ve Spotify’da yetkilendir. Client Secret gerekmez. Belirteçler Windows DPAPI ile korunarak `%LOCALAPPDATA%\MobileStreamdeck\spotify.dat` konumuna yazılır.
 3. Spotify’da bilgisayarı oynatma aygıtı olarak seç. **Bilgisayar → Şarkı ara, listeler ve sıra** ekranında gösterilen çıkışı kontrol et. Oynatma ve sıraya ekleme o Spotify Connect aygıtını hedefler. Premium ve uygulama erişimi gerekebilir. Spotify erişimini iptal etmek için bağlı uygulamalarından yetkiyi kaldır.
 
 ## OBS Studio
@@ -64,9 +64,9 @@ Sohbeti okumak için **Kick → Kanal adı gir** yolunu kullan. Sadece kanal ad�
 Kendi kanalına mesaj göndermek, başlık değiştirmek ve moderasyon yapmak için bir defa bilgisayardan yetkilendir.
 
 1. [Kick geliştirici ayarlarında](https://kick.com/settings/developer) bir uygulama oluştur. Yönlendirme adresine tam olarak `http://localhost:8789/callback` yaz. Webhook veya modem portu açman gerekmez.
-2. Bilgisayarda **Kick-Bagla.cmd** dosyasını çalıştır ve aynı bilgisayarda [yerel bağlantı ekranını](http://localhost:8789) aç. Sayfa 10 dakika boyunca kullanılabilir.
+2. Tepsi simgesine sağ tıklayıp **Hesap bağla → Kick** seçeneğini seç. [Yerel bağlantı ekranı](http://localhost:8789) tarayıcıda açılır ve 10 dakika boyunca kullanılabilir.
 3. Client ID ve Client Secret değerlerini bu yerel forma gir. Kick hesabınla erişimi onayla. İstenen izinler `channel:read`, `channel:write`, `chat:write`, `moderation:ban` ve `moderation:chat_message:manage`. Uygulama bilgileri ve belirteçler Windows DPAPI ile korunarak `%LOCALAPPDATA%\MobileStreamdeck\kick.dat` içinde tutulur. Telefona aktarılmaz.
-4. Mobile Streamdeck’i kapatıp **Baslat.cmd** ile tekrar çalıştır. **Kick** sekmesi yetkilendirdiğin kanalı kullanır. Mesaj, başlık ve moderasyon işlemlerini göndermeden önce kontrol edip onayla.
+4. Tepsi menüsünden **Yeniden başlat** seçeneğini seç. **Kick** sekmesi yetkilendirdiğin kanalı kullanır. Mesaj, başlık ve moderasyon işlemlerini göndermeden önce kontrol edip onayla.
 
 Moderasyon için hedefin Kick kanal adını yaz. 1, 5, 10 veya 60 dakikalık susturma, kalıcı yasaklama ve yasak kaldırma seçenekleri var. Tek bir mesajı silmek için Kick mesaj kimliğini (UUID) girmen gerekir. Gömülü sohbetten bir mesaja dokunarak kimlik alınamaz. Erişimi kaldırmak için Kick’te uygulama yetkisini iptal et ve Mobile Streamdeck kapalıyken yerel oturum dosyasını sil.
 
@@ -76,7 +76,7 @@ Bağlı hesapta izleyici sayısı, başlık ve kategori yaklaşık 30 saniyede b
 
 - Yerel sunucu seçilen ağ kartının özel IPv4 adresinde TCP 8787 portunu dinler. Aynı alt ağdan gelen isteklere izin verir. HTTP bağlantısı şifrelenmez. Yalnızca güvendiğin ağlarda kullan, modemde port yönlendirme açma. Eşleştirme sayfasını yayın görüntüsünün dışında tut. Bu sayfa yalnızca Mobile Streamdeck’i çalıştıran bilgisayarda açılır.
 - Kod tek kullanımlıktır ve 10 dakikada bir yenilenir. Yeni eşleştirme önceki cihazın erişimini keser. Normal oturum 24 saat veya sunucu kapanana kadar sürer. **Bu cihazı 30 gün hatırla** seçilirse bilgisayara oturum anahtarının özeti yazılır. Aynı tarayıcı aynı adreste sunucu yeniden açıldığında tekrar bağlanabilir. Ortak ağlarda kullanma. Ayarlardaki ekranı açık tutma seçeneği yalnızca tarayıcı desteklediğinde çalışır.
-- Windows ile birlikte başlatmak istersen Başlangıç klasörüne `Baslat.cmd` için bir kısayol ekle. Bu, kullanıcı oturumu açıldığında Wi-Fi sunucusunu da açar. Başlangıç otomatik olarak değiştirilmez.
+- Windows ile birlikte başlatmak için tepsi menüsünden **Windows açılınca başlat** seçeneğini aç. Bu, kullanıcı oturumu açıldığında sunucuyu da açar. Seçenek kapalıyken başlangıç ayarlarına dokunulmaz.
 - Oturumu bitirmek için telefonda **Ayarlar → Eşleştirmeyi kaldır** düğmesini kullan. Sunucuyu durdurmak için tepsi simgesine sağ tıklayıp **Çıkış** seç. Eşleştirme sayfasındaki **Eşleşmeyi kaldır** düğmesi de telefonun bağlantısını kapatır.
 - OBS parolası oturum açmış Windows kullanıcısının yerel OBS ayarlarından okunur ve yalnızca bilgisayardaki OBS bağlantısı için kullanılır. Mobile Streamdeck OBS ayarlarını değiştirmez.
 - Sayfa açılmazsa eşleştirme sayfasındaki güncel adresi, misafir ağı izolasyonunu ve Windows Güvenlik Duvarı’nda Node.js için yerel ağ erişimini kontrol et. Bilgisayarın IP adresi değiştiyse mevcut ana ekran kısayolunu güncelle.
