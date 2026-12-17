@@ -5,11 +5,11 @@
 ## First connection
 
 1. Connect the computer and the iPhone to the same Wi-Fi network, one you trust.
-2. On Windows, double-click **Start.cmd**. Mobile Streamdeck runs while that window stays open. The first run downloads dependencies with npm.
-3. Scan the QR code in the Mobile Streamdeck window with the iPhone camera, or type the address into Safari.
+2. On Windows, double-click **Start.cmd**. The first run downloads dependencies with npm. Mobile Streamdeck then runs in the background with an icon in the system tray, and adds a **Mobile Streamdeck** shortcut to the Start menu.
+3. The pairing page opens in your browser. Scan its QR code with the iPhone camera, or type the address into Safari. Click the tray icon to open the page again.
 4. In Safari choose **Share → Add to Home Screen**, and turn on **Open as Web App** if it is offered. Open the icon and enter the six-digit code shown on the computer.
 
-The interface follows your phone's language. Change it under **Settings → Dil / Language**. The computer window follows the Windows language. Set the `STREAMDECK_LANG` environment variable to `en` or `tr` to override it.
+The interface follows your phone's language. Change it under **Settings → Dil / Language**. The tray icon and the pairing page follow the Windows language. Set the `STREAMDECK_LANG` environment variable to `en` or `tr` to override it.
 
 ## OBS Studio
 
@@ -66,14 +66,14 @@ Moderation supports timeouts of 1, 5, 10 and 60 minutes, permanent bans and unba
 ## Connection and privacy
 
 - The server listens on TCP 8787 on your computer's private IPv4 address and accepts requests from the same subnet only. The connection is plain HTTP and is **not encrypted**. Use it only on networks you trust, and never forward the port on your router.
-- The pairing code works once and changes every 10 minutes. Keep the pairing window off your stream. Pairing a new device disconnects the previous one.
+- The pairing code works once and changes every 10 minutes. Keep the pairing page off your stream. It opens only on the computer that runs Mobile Streamdeck. Pairing a new device disconnects the previous one.
 - A session lasts 24 hours or until the server stops. **Remember this device for 30 days** stores a hash of the session key on the computer, so the phone reconnects after a restart.
-- **Settings → Unpair** ends the session.
+- **Settings → Unpair** on the phone, or **Unpair** on the pairing page, ends the session. To stop the server, right-click the tray icon and choose **Quit**.
 - The OBS password is read from the local OBS settings of the signed-in Windows user and is used only for the local OBS connection.
 - On first start, NAudio 1.10.0 is downloaded from NuGet and its SHA-256 hash is checked.
 
 ## Troubleshooting
 
-- **The page does not open:** check the address in the window, guest network isolation, and that Windows Firewall allows Node.js on private networks. Update the Home Screen shortcut if the computer's IP address changed.
+- **The page does not open:** check the address on the pairing page, guest network isolation, and that Windows Firewall allows Node.js on private networks. Update the Home Screen shortcut if the computer's IP address changed.
 - **OBS does not connect:** run OBS and Mobile Streamdeck under the same Windows account, and check the WebSocket server and its password. Restart OBS if needed.
 - **Audio controls are missing:** the NAudio download may have failed. Run **Start.cmd** again with internet access.

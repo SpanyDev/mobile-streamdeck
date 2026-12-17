@@ -2,7 +2,7 @@
 const en = {
   "Ayarlar": "Settings",
   "Bilgisayarını eşleştir": "Pair your computer",
-  "Bilgisayarındaki Mobile Streamdeck penceresinde görünen 6 haneli kodu gir.": "Enter the 6-digit code shown in the Mobile Streamdeck window on your computer.",
+  "Bilgisayardaki eşleştirme sayfasında görünen 6 haneli kodu gir.": "Enter the 6-digit code shown on the pairing page on your computer.",
   "Eşleştirme kodu": "Pairing code",
   "Bu cihazı 30 gün hatırla": "Remember this device for 30 days",
   "Bağlan": "Connect",
@@ -408,7 +408,21 @@ const en = {
   "Görüntüye dokunarak sahneyi incele. Yayın değişmez.": "Tap an image to inspect the scene. The stream does not change.",
   "Önizleme alınamadı.": "Could not load the preview.",
   "Bu bağlantıda ekranı açık tutma desteklenmiyor.": "Keeping the screen on is not supported over this connection.",
-  "Ekranı açık tut": "Keep screen on"
+  "Ekranı açık tut": "Keep screen on",
+  "QR kod": "QR code",
+  "Telefonu eşleştir": "Pair your phone",
+  "iPhone kamerasıyla QR kodu tara.": "Scan the QR code with your iPhone camera.",
+  "Açılan sayfaya bu kodu gir.": "Enter this code on the page that opens.",
+  "Bu pencereyi yayında gösterme. Yeni eşleştirme önceki telefonun bağlantısını kapatır.": "Do not show this window on stream. Pairing again disconnects the previous phone.",
+  "Eşleşmeyi kaldır": "Unpair",
+  "Mobile Streamdeck kapalı. Tepsi simgesinden yeniden başlat.": "Mobile Streamdeck is not running. Restart it from the tray icon.",
+  "Telefon bağlı": "Phone connected",
+  "Telefon eşleşti, şu an bağlı değil": "Phone paired, not connected right now",
+  "Eşleşme bekleniyor": "Waiting for pairing",
+  "Kod yenilenmesine": "New code in",
+  "dk": "min",
+  "Durdu": "Stopped",
+  "Telefonun bağlantısı kapatılsın mı? Tekrar bağlanmak için yeni kodu girmesi gerekir.": "Disconnect the phone? It will need the new code to connect again."
 }
 const lang = localStorage.getItem('lang') || (navigator.language.startsWith('tr') ? 'tr' : 'en')
 const tr = text => lang === 'en' && en[text] || text

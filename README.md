@@ -45,9 +45,11 @@ cd mobile-streamdeck
 ```
 
 1. In OBS open **Tools → WebSocket Server Settings**. Enable the server and authentication.
-2. Scan the QR code in the Mobile Streamdeck window with your iPhone.
-3. Enter the six-digit code shown on the computer.
+2. Mobile Streamdeck starts in the background with an icon in the system tray, and the pairing page opens in your browser. Scan its QR code with your iPhone.
+3. Enter the six-digit code shown on that page.
 4. In Safari choose **Share → Add to Home Screen** to use it like an app.
+
+Next time, open **Mobile Streamdeck** from the Start menu, or turn on **Start with Windows** in the tray menu. Run `Start.cmd console` if you prefer the old console window.
 
 Spotify library features and Kick chat need a one-time account link with `Connect-Spotify.cmd` and `Connect-Kick.cmd`. See the **[user guide](docs/GUIDE.md)**.
 

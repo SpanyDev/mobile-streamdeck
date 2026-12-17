@@ -27,9 +27,10 @@ function assets() {
   const files = new Map()
   for (const [path, type] of Object.entries({
     '/': 'text/html', '/style.css': 'text/css', '/app.js': 'text/javascript', '/panel.js': 'text/javascript',
-    '/icon.png': 'image/png', '/app.webmanifest': 'application/manifest+json', '/extras.js':'text/javascript', '/lang.js':'text/javascript'
+    '/icon.png': 'image/png', '/app.webmanifest': 'application/manifest+json', '/extras.js':'text/javascript', '/lang.js':'text/javascript',
+    '/host': 'text/html', '/host.js': 'text/javascript', '/host.css': 'text/css'
   })) {
-    const name = path === '/' ? '/index.html' : path
+    const name = path === '/' ? '/index.html' : path === '/host' ? '/host.html' : path
     files.set(path, [type, readFileSync(new URL('./public' + name, import.meta.url))])
   }
   const icons = 'radio circle-dot mic mic-off volume-2 volume-x volume-1 monitor monitor-play panels-top-left skip-back skip-forward play settings-2 x check wifi wifi-off arrow-right chevron-right unplug layers-3 sliders-horizontal messages-square eye eye-off lock lock-open arrow-up arrow-down pause camera refresh-cw save send external-link audio-lines video clapperboard headphones ellipsis bookmark'.split(' ')
@@ -51,7 +52,7 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
   const studio = createStudio()
   const allowed = new BlockList()
   allowed.addSubnet(network.address, Number(network.cidr.split('/')[1]))
-  let pin, session, expiresAt, rotateTimer
+  let pin, pinAt, session, expiresAt, rotateTimer, lastSeen = 0, qr
   if (rememberFile) {
     try {
       const saved = JSON.parse(readFileSync(rememberFile,'utf8'))
@@ -66,6 +67,7 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
   function rotate() {
     const previous = pin
     do { pin = randomInt(100000, 1000000).toString() } while (pin === previous)
+    pinAt = Date.now()
     displayPin(pin)
     clearTimeout(rotateTimer)
     rotateTimer = setTimeout(rotate, 600000).unref()
@@ -82,6 +84,15 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
     }
     const host = network.address + ':' + req.socket.localPort
     if (!allowed.check(req.socket.remoteAddress) || req.headers.host !== host) return reply(403)
+    // The pairing page shows the code, so only the computer running the server may open it.
+    const local = req.socket.remoteAddress === req.socket.localAddress
+    if (req.url.startsWith('/host') && !local) return reply(404)
+    if (req.method === 'GET' && req.url === '/host/state') {
+      const url = 'http://' + host
+      if (qr?.url !== url) qr = { url, image: 'data:image/svg+xml;base64,' + Buffer.from(await QRCode.toString(url, { type: 'svg', margin: 1 })).toString('base64') }
+      const paired = Boolean(session && Date.now() < expiresAt)
+      return reply(200, { url, qr: qr.image, pin, expires: pinAt + 600000, phone: !paired ? 'none' : Date.now() - lastSeen < 15000 ? 'online' : 'paired' })
+    }
     if (req.method === 'GET' && files.has(req.url)) {
       // The phone keeps these files and only asks whether they changed.
       const { type, content, zipped, tag } = files.get(req.url)
@@ -137,7 +148,15 @@ export function makeServer({ network, displayPin, rememberFile, obs = createObs(
       rotate()
       return reply(200)
     }
+    if (req.url === '/host/forget') {
+      if (rememberFile) rmSync(rememberFile,{force:true})
+      session = undefined
+      lastSeen = 0
+      rotate()
+      return reply(200)
+    }
     if (!signedIn()) return reply(401)
+    lastSeen = now
     if (req.url === '/logout') {
       if (rememberFile) rmSync(rememberFile,{force:true})
       session = undefined
@@ -191,12 +210,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const port = 8787
   const url = 'http://' + network.address + ':' + port
-  const qr = await QRCode.toString(url, { type: 'terminal', small: true })
-  const server = makeServer({ network, rememberFile: join(process.env.LOCALAPPDATA,'MobileStreamdeck','paired.json'), displayPin(pin) {
+  // Started from the tray icon: no console window, the pairing page shows the code instead.
+  const tray = process.env.STREAMDECK_TRAY === '1'
+  const data = join(process.env.LOCALAPPDATA,'MobileStreamdeck')
+  const qr = tray ? '' : await QRCode.toString(url, { type: 'terminal', small: true })
+  const parent = Number(process.env.STREAMDECK_PARENT)
+  if (tray && parent) setInterval(() => { try { process.kill(parent, 0) } catch { process.exit() } }, 3000).unref()
+  const server = makeServer({ network, rememberFile: join(data,'paired.json'), displayPin(pin) {
+    if (tray) return
     console.clear()
     console.log('MOBILE STREAMDECK   /   ' + network.name + '\n\n' + qr)
     console.log(say('iPhone ile QR kodunu tara veya Safari’de aç  ', 'Scan the QR code with your iPhone or open in Safari  ') + url)
     console.log(say('\nTek kullanımlık eşleştirme kodu   ', '\nOne-time pairing code   ') + pin + say('   (10 dakika)', '   (10 minutes)'))
+    console.log(say('Bu bilgisayarda eşleştirme sayfası  ', 'Pairing page on this computer  ') + url + '/host')
     console.log(say('\nYeni eşleştirme önceki bağlantıyı kapatır.', '\nPairing again disconnects the previous device.'))
     console.log(say('Sadece güvendiğin ağda kullan. Bu pencereyi yayında gösterme.', 'Use only on a network you trust. Do not show this window on stream.'))
     console.log(say('Mobile Streamdeck’i kapatmak için Ctrl+C tuşlarına bas.', 'Press Ctrl+C to stop Mobile Streamdeck.'))
@@ -205,5 +231,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.error(error.code === 'EADDRINUSE' ? say('8787 numaralı port kullanımda. Mobile Streamdeck zaten açık olabilir.', 'Port 8787 is in use. Mobile Streamdeck may already be running.') : error.message)
     process.exitCode = 1
   })
-  server.listen(port, network.address)
+  server.listen(port, network.address, () => {
+    if (!tray) return
+    mkdirSync(data, { recursive: true })
+    writeFileSync(join(data, 'url.txt'), url + '/host')
+    console.log(new Date().toISOString() + ' ' + say('Hazır', 'Ready') + ' ' + url)
+  })
 }

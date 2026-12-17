@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/host.css">
+  <title>Mobile Streamdeck</title>
+  <script defer src="/lang.js"></script>
+  <script defer src="/host.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="/icon.png" width="36" height="36" alt=""><span>Mobile Streamdeck</span></div>
+      <span class="pill" id="phone">Bağlantı kontrol ediliyor…</span>
+    </header>
+    <section class="card">
+      <div class="qr"><img id="qr" width="232" height="232" alt="QR kod"></div>
+      <div class="steps">
+        <h1>Telefonu eşleştir</h1>
+        <ol>
+          <li>iPhone kamerasıyla QR kodu tara.</li>
+          <li>Açılan sayfaya bu kodu gir.</li>
+        </ol>
+        <output id="pin" aria-live="polite">––– –––</output>
+        <div class="bar" aria-hidden="true"><i id="time"></i></div>
+        <p class="sub"><span id="left"></span> · <span id="url"></span></p>
+      </div>
+    </section>
+    <footer>
+      <p>Bu pencereyi yayında gösterme. Yeni eşleştirme önceki telefonun bağlantısını kapatır.</p>
+      <button id="forget" hidden>Eşleşmeyi kaldır</button>
+    </footer>
+    <p class="down" id="down" hidden>Mobile Streamdeck kapalı. Tepsi simgesinden yeniden başlat.</p>
+  </main>
+</body>
+</html>

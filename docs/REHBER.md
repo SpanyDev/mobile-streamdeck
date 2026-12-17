@@ -5,8 +5,8 @@
 ## İlk bağlantı
 
 1. Bilgisayarı ve iPhone’u güvendiğin aynı Wi-Fi ağına bağla.
-2. Windows’ta **Baslat.cmd** dosyasına çift tıkla. Pencere açık kaldığı sürece Mobile Streamdeck çalışır. İlk kurulumda bağımlılıklar eksikse npm bunları indirir.
-3. iPhone kamerasıyla **Mobile Streamdeck penceresindeki** QR kodunu tara. İstersen pencerenin gösterdiği adresi Safari’ye yaz.
+2. Windows’ta **Baslat.cmd** dosyasına çift tıkla. İlk kurulumda bağımlılıklar eksikse npm bunları indirir. Mobile Streamdeck sonra sistem tepsisinde bir simgeyle arka planda çalışır ve Başlat menüsüne **Mobile Streamdeck** kısayolunu ekler.
+3. Tarayıcıda eşleştirme sayfası açılır. Sayfadaki QR kodunu iPhone kamerasıyla tara veya adresi Safari’ye yaz. Sayfayı tekrar açmak için tepsi simgesine tıkla.
 4. Ana ekrandan kullanmak için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğini kullan. Görünüyorsa **Web Uygulaması Olarak Aç** ayarını etkinleştir. Simgeyi açıp bilgisayarda görünen altı haneli kodu gir.
 5. **Bilgisayar** sekmesinden ses ve medya tuşlarını, masaüstünü gösterme kısayolunu ve OBS’yi açma düğmesini kullanabilirsin.
 
@@ -18,7 +18,7 @@
 - **Panel → PC mikseri** Windows ses oturumlarını çıkış aygıtına göre gösterir. Örneğin Discord’un Sonar Chat ve Gaming çıkışları ayrı ayarlanabilir. Aynı uygulamanın aynı aygıttaki oturumları birlikte ayarlanır. Sürgüyü bıraktığında işlem uygulanır. Üstte CPU ve RAM kullanımı, desteklenen NVIDIA sistemlerinde GPU yükü ve sıcaklığı görünür.
 - **Panel → Efektler** üzerinden dört hazır sesi kullan. Kendi WAV veya MP3 dosyanı bilgisayardaki `effects` klasörüne koyup Panel sekmesini yeniden aç. Her efektin sesini ayrı ayarla. Yeni efekt eskisini durdurur. Ses Windows’un varsayılan çıkışına gider. Yayına ulaşması için o çıkışın OBS tarafından yakalanması gerekir.
 - Discord mikrofon ve kulaklık tuşları sırasıyla F13 ve F14 gönderir. Discord tuş atamalarında bu tuşları ilgili eylemlerle eşleştir. Atama ekranında telefonundaki tuşa basarak kaydedebilirsin.
-- Arayüz telefonun diline göre Türkçe veya İngilizce açılır. **Ayarlar → Dil / Language** ile değiştir. Bilgisayar penceresi Windows dilini kullanır. `STREAMDECK_LANG=tr` veya `STREAMDECK_LANG=en` ortam değişkeni bunu geçersiz kılar.
+- Arayüz telefonun diline göre Türkçe veya İngilizce açılır. **Ayarlar → Dil / Language** ile değiştir. Tepsi simgesi ve eşleştirme sayfası Windows dilini kullanır. `STREAMDECK_LANG=tr` veya `STREAMDECK_LANG=en` ortam değişkeni bunu geçersiz kılar.
 - Windows ses desteği için ilk başlatmada NAudio 1.10.0 paketi NuGet üzerinden indirilir ve SHA-256 özeti kontrol edilir. İnternet kesikse daha sonra **Baslat.cmd** dosyasını tekrar çalıştır.
 
 **Sahne → Görüntü al → Canlı önizleme başlat** ile görüntüyü yaklaşık saniyede bir yenileyebilirsin. Önizlemeyi kapatınca yenileme durur. Kilidi açık bir kaynak adına dokunduğunda X/Y konumunu ve OBS’nin izin verdiği durumlarda yatay ve dikey ölçeğini değiştirebilirsin.
@@ -74,11 +74,11 @@ Bağlı hesapta izleyici sayısı, başlık ve kategori yaklaşık 30 saniyede b
 
 ## Bağlantı ve gizlilik
 
-- Yerel sunucu seçilen ağ kartının özel IPv4 adresinde TCP 8787 portunu dinler. Aynı alt ağdan gelen isteklere izin verir. HTTP bağlantısı şifrelenmez. Yalnızca güvendiğin ağlarda kullan, modemde port yönlendirme açma. Eşleştirme penceresini yayın görüntüsünün dışında tut.
+- Yerel sunucu seçilen ağ kartının özel IPv4 adresinde TCP 8787 portunu dinler. Aynı alt ağdan gelen isteklere izin verir. HTTP bağlantısı şifrelenmez. Yalnızca güvendiğin ağlarda kullan, modemde port yönlendirme açma. Eşleştirme sayfasını yayın görüntüsünün dışında tut. Bu sayfa yalnızca Mobile Streamdeck’i çalıştıran bilgisayarda açılır.
 - Kod tek kullanımlıktır ve 10 dakikada bir yenilenir. Yeni eşleştirme önceki cihazın erişimini keser. Normal oturum 24 saat veya sunucu kapanana kadar sürer. **Bu cihazı 30 gün hatırla** seçilirse bilgisayara oturum anahtarının özeti yazılır. Aynı tarayıcı aynı adreste sunucu yeniden açıldığında tekrar bağlanabilir. Ortak ağlarda kullanma. Ayarlardaki ekranı açık tutma seçeneği yalnızca tarayıcı desteklediğinde çalışır.
 - Windows ile birlikte başlatmak istersen Başlangıç klasörüne `Baslat.cmd` için bir kısayol ekle. Bu, kullanıcı oturumu açıldığında Wi-Fi sunucusunu da açar. Başlangıç otomatik olarak değiştirilmez.
-- Oturumu bitirmek için telefonda **Ayarlar → Eşleştirmeyi kaldır** düğmesini kullan. Sunucuyu durdurmak için bilgisayardaki pencereyi kapat veya Ctrl+C tuşlarına bas.
+- Oturumu bitirmek için telefonda **Ayarlar → Eşleştirmeyi kaldır** düğmesini kullan. Sunucuyu durdurmak için tepsi simgesine sağ tıklayıp **Çıkış** seç. Eşleştirme sayfasındaki **Eşleşmeyi kaldır** düğmesi de telefonun bağlantısını kapatır.
 - OBS parolası oturum açmış Windows kullanıcısının yerel OBS ayarlarından okunur ve yalnızca bilgisayardaki OBS bağlantısı için kullanılır. Mobile Streamdeck OBS ayarlarını değiştirmez.
-- Sayfa açılmazsa pencerede yazan güncel adresi, misafir ağı izolasyonunu ve Windows Güvenlik Duvarı’nda Node.js için yerel ağ erişimini kontrol et. Bilgisayarın IP adresi değiştiyse mevcut ana ekran kısayolunu güncelle.
+- Sayfa açılmazsa eşleştirme sayfasındaki güncel adresi, misafir ağı izolasyonunu ve Windows Güvenlik Duvarı’nda Node.js için yerel ağ erişimini kontrol et. Bilgisayarın IP adresi değiştiyse mevcut ana ekran kısayolunu güncelle.
 - OBS bağlanmazsa aynı Windows hesabında çalıştığını, WebSocket sunucusunu ve parolayı kontrol et. Gerekirse OBS’yi kapatıp tekrar aç.
 

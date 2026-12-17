@@ -45,9 +45,11 @@ cd mobile-streamdeck
 ```
 
 1. OBS’de **Araçlar → WebSocket Sunucusu Ayarları** bölümünü aç. Sunucuyu ve kimlik doğrulamayı etkinleştir.
-2. Mobile Streamdeck penceresindeki QR kodunu iPhone’unla tara.
-3. Bilgisayarda görünen altı haneli kodu gir.
+2. Mobile Streamdeck sistem tepsisinde bir simgeyle arka planda başlar ve tarayıcıda eşleştirme sayfası açılır. Sayfadaki QR kodunu iPhone’unla tara.
+3. Sayfada görünen altı haneli kodu gir.
 4. Uygulama gibi kullanmak için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğine dokun.
+
+Sonraki açılışlarda Başlat menüsündeki **Mobile Streamdeck** kısayolunu kullan veya tepsi menüsünden **Windows açılınca başlat** seçeneğini aç. Eski konsol penceresini istersen `Baslat.cmd console` komutunu çalıştır.
 
 Spotify kitaplığı ve Kick sohbetine yazmak için hesabını bir kez `Spotify-Bagla.cmd` ve `Kick-Bagla.cmd` ile bağla. Ayrıntılar **[kullanım rehberinde](docs/REHBER.md)**.
 

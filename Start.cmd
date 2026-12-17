@@ -1,1 +1,1 @@
-@call "%~dp0Baslat.cmd"
+@call "%~dp0Baslat.cmd" %*
